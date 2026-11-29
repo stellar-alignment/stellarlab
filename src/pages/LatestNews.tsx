@@ -41,6 +41,10 @@ export const LatestNews: React.FC = () => {
   const [selectedIssue, setSelectedIssue] = useState<string>('all');
   const [onlyResearchNotes, setOnlyResearchNotes] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
+  const [currentPage, setCurrentPage] = useState(1);
+  const timelineTopRef = useRef<HTMLDivElement>(null);
+
+  const ITEMS_PER_PAGE = 8;
 
   useEffect(() => {
     let cancelled = false;
@@ -85,6 +89,24 @@ export const LatestNews: React.FC = () => {
     });
   }, [items, selectedCategory, selectedTier, selectedIssue, onlyResearchNotes, searchQuery]);
 
+  const totalPages = Math.max(1, Math.ceil(filteredItems.length / ITEMS_PER_PAGE));
+  const safePage = Math.min(currentPage, totalPages);
+
+  const paginatedItems = useMemo(() => {
+    const start = (safePage - 1) * ITEMS_PER_PAGE;
+    return filteredItems.slice(start, start + ITEMS_PER_PAGE);
+  }, [filteredItems, safePage]);
+
+  useEffect(() => {
+    setCurrentPage(1);
+  }, [selectedCategory, selectedTier, selectedIssue, onlyResearchNotes, searchQuery]);
+
+  const handlePageChange = (page: number) => {
+    const next = Math.max(1, Math.min(page, totalPages));
+    setCurrentPage(next);
+    timelineTopRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+
   useGSAP(
     () => {
       if (loading) return;
@@ -101,7 +123,7 @@ export const LatestNews: React.FC = () => {
       });
       return () => mm.revert();
     },
-    { scope: containerRef, dependencies: [loading, activeTab, filteredItems.length] }
+    { scope: containerRef, dependencies: [loading, activeTab, safePage, filteredItems.length] }
   );
 
   const issueCounts = useMemo(() => {
@@ -154,7 +176,10 @@ export const LatestNews: React.FC = () => {
         </div>
 
         {/* View Tabs */}
-        <div className="flex flex-wrap items-center justify-between gap-4 pb-6 mb-8 border-b border-border">
+        <div
+          ref={timelineTopRef}
+          className="scroll-mt-24 flex flex-wrap items-center justify-between gap-4 pb-6 mb-8 border-b border-border"
+        >
           <div className="inline-flex rounded-md border border-border bg-background-surface/90 backdrop-blur-sm p-1">
             <button
               onClick={() => setActiveTab('timeline')}
@@ -292,8 +317,20 @@ export const LatestNews: React.FC = () => {
                 </p>
               </div>
             ) : (
-              <div className="space-y-4">
-                {filteredItems.map((item) => (
+              <>
+                <div className="flex items-center justify-between text-xs font-mono text-ink-muted mb-4">
+                  <span>
+                    Showing {(safePage - 1) * ITEMS_PER_PAGE + 1}–
+                    {Math.min(safePage * ITEMS_PER_PAGE, filteredItems.length)} of{' '}
+                    {filteredItems.length} entries
+                  </span>
+                  <span>
+                    Page {safePage} of {totalPages}
+                  </span>
+                </div>
+
+                <div className="space-y-4">
+                  {paginatedItems.map((item) => (
                   <article
                     key={item.id}
                     className="news-anim-card bg-background-surface/85 backdrop-blur-sm border border-border rounded-lg p-6 transition-all duration-150 hover:border-border-strong hover:-translate-y-0.5"
@@ -352,7 +389,49 @@ export const LatestNews: React.FC = () => {
                     </div>
                   </article>
                 ))}
-              </div>
+                </div>
+
+                {/* Pagination Controls */}
+                {totalPages > 1 && (
+                  <nav
+                    aria-label="Timeline pagination"
+                    className="mt-8 pt-6 border-t border-border flex flex-wrap items-center justify-between gap-4 text-xs"
+                  >
+                    <button
+                      onClick={() => handlePageChange(safePage - 1)}
+                      disabled={safePage <= 1}
+                      className="px-3.5 py-2 rounded-md border border-border bg-background-surface text-ink-primary hover:border-border-strong disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
+                    >
+                      Previous
+                    </button>
+
+                    <div className="flex flex-wrap items-center gap-1.5 font-mono">
+                      {Array.from({ length: totalPages }, (_, idx) => idx + 1).map((page) => (
+                        <button
+                          key={page}
+                          onClick={() => handlePageChange(page)}
+                          aria-current={page === safePage ? 'page' : undefined}
+                          className={`w-8 h-8 rounded-md border text-xs font-medium transition-colors ${
+                            page === safePage
+                              ? 'bg-indigo-500 text-white border-indigo-500'
+                              : 'bg-background-surface border-border text-ink-secondary hover:text-ink-primary hover:border-border-strong'
+                          }`}
+                        >
+                          {page}
+                        </button>
+                      ))}
+                    </div>
+
+                    <button
+                      onClick={() => handlePageChange(safePage + 1)}
+                      disabled={safePage >= totalPages}
+                      className="px-3.5 py-2 rounded-md border border-border bg-background-surface text-ink-primary hover:border-border-strong disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
+                    >
+                      Next
+                    </button>
+                  </nav>
+                )}
+              </>
             )}
           </>
         ) : (

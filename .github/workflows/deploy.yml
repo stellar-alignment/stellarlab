@@ -1,8 +1,12 @@
-name: Deploy Stellar ASION Website to GitHub Pages
+name: Deploy Stellar Alignment Website to GitHub Pages
 
+# Target repository: Stellar-Alignment/stellar-alignment.github.io
 on:
   push:
     branches: [main]
+  workflow_run:
+    workflows: ['Update Latest AI Safety News']
+    types: [completed]
   workflow_dispatch:
 
 permissions:
@@ -48,4 +52,3 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
-

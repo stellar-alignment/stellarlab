@@ -67,7 +67,7 @@ export const ResearchPipelineWorkflow: React.FC = () => {
       id: 4,
       title: 'Statistical & Significance Analysis',
       shortName: '4. Statistics',
-      icon: <BarChart2 className="w-5 h-5 text-emerald-400" />,
+      icon: <BarChart2 className="w-5 h-5 text-emerald-700" />,
       summary:
         'Apply paired statistical comparisons and rigorous multiple-testing corrections across selection comparisons.',
       practices: [
@@ -80,7 +80,7 @@ export const ResearchPipelineWorkflow: React.FC = () => {
       id: 5,
       title: 'Interpretation & Boundary Analysis',
       shortName: '5. Interpretation',
-      icon: <Brain className="w-5 h-5 text-amber-400" />,
+      icon: <Brain className="w-5 h-5 text-amber-700" />,
       summary:
         'Derive nuanced scientific conclusions while strictly detailing boundary conditions, limitations, and scope.',
       practices: [
@@ -93,7 +93,7 @@ export const ResearchPipelineWorkflow: React.FC = () => {
       id: 6,
       title: 'Reproducible Research Output',
       shortName: '6. Release',
-      icon: <Share2 className="w-5 h-5 text-sky-400" />,
+      icon: <Share2 className="w-5 h-5 text-accent-blue" />,
       summary:
         'Publish open-source code repositories, model checkpoints, evaluation datasets, and academic papers.',
       practices: [
@@ -107,7 +107,7 @@ export const ResearchPipelineWorkflow: React.FC = () => {
   const current = stages.find((s) => s.id === activeStage) || stages[0];
 
   return (
-    <div className="bg-background-surface/90 border border-border rounded-2xl p-6 md:p-8 backdrop-blur-md shadow-2xl">
+    <div className="bg-background-surface/90 border border-border rounded-2xl p-6 md:p-8 backdrop-blur-md ">
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-border">
         <div>
@@ -119,8 +119,8 @@ export const ResearchPipelineWorkflow: React.FC = () => {
               Scientific Pipeline
             </span>
           </div>
-          <h3 className="text-xl md:text-2xl font-bold text-white font-display">
-            The Stellar ASION Empirical Research Approach
+          <h3 className="text-xl md:text-2xl font-bold text-ink-primary font-display">
+            The Stellar Alignment Empirical Research Approach
           </h3>
           <p className="text-xs sm:text-sm text-scientific-slate mt-1 max-w-xl">
             A visual workflow from hypothesis formulation to reproducible open-source release.
@@ -143,7 +143,7 @@ export const ResearchPipelineWorkflow: React.FC = () => {
               className={`p-3 rounded-xl border text-left transition-all ${
                 isActive
                   ? 'bg-accent-blue/15 border-accent-blue shadow-lg shadow-accent-blue/5'
-                  : 'bg-background-card/70 border-border/70 hover:border-slate-700'
+                  : 'bg-background-card/70 border-border/70 hover:border-border'
               }`}
             >
               <div className="flex items-center justify-between mb-2">
@@ -154,7 +154,7 @@ export const ResearchPipelineWorkflow: React.FC = () => {
                   0{stage.id}
                 </span>
               </div>
-              <div className="font-semibold text-xs text-white leading-tight">
+              <div className="font-semibold text-xs text-ink-primary leading-tight">
                 {stage.shortName}
               </div>
             </button>
@@ -172,7 +172,7 @@ export const ResearchPipelineWorkflow: React.FC = () => {
             <span className="text-xs font-mono text-accent-cyan uppercase tracking-wider">
               Stage 0{current.id} Focus
             </span>
-            <h4 className="text-lg font-bold text-white font-display">
+            <h4 className="text-lg font-bold text-ink-primary font-display">
               {current.title}
             </h4>
           </div>
@@ -192,7 +192,7 @@ export const ResearchPipelineWorkflow: React.FC = () => {
                 key={idx}
                 className="p-3.5 rounded-lg bg-background-deep/80 border border-border text-xs text-scientific-slate flex items-start gap-2.5"
               >
-                <CheckCircle className="w-4 h-4 text-emerald-400 flex-shrink-0 mt-0.5" />
+                <CheckCircle className="w-4 h-4 text-emerald-700 flex-shrink-0 mt-0.5" />
                 <span className="leading-relaxed">{practice}</span>
               </div>
             ))}

@@ -75,7 +75,7 @@ export const ArmArchitectureDiagram: React.FC = () => {
   const currentDetail = dimensions.find((d) => d.id === selectedDim) || dimensions[3];
 
   return (
-    <div className="bg-background-surface/90 border border-border rounded-2xl p-6 md:p-8 backdrop-blur-md shadow-2xl">
+    <div className="bg-background-surface/90 border border-border rounded-2xl p-6 md:p-8 backdrop-blur-md ">
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-border">
         <div>
@@ -87,7 +87,7 @@ export const ArmArchitectureDiagram: React.FC = () => {
               ARM Decomposed Reward Pipeline
             </span>
           </div>
-          <h3 className="text-xl md:text-2xl font-bold text-white font-display">
+          <h3 className="text-xl md:text-2xl font-bold text-ink-primary font-display">
             Associative Reward Model (ARM) Architecture
           </h3>
           <p className="text-xs sm:text-sm text-scientific-slate mt-1 max-w-xl">
@@ -111,7 +111,7 @@ export const ArmArchitectureDiagram: React.FC = () => {
             </div>
             <div>
               <div className="text-xs font-mono text-scientific-muted uppercase">Input Layer</div>
-              <div className="text-sm font-semibold text-white">
+              <div className="text-sm font-semibold text-ink-primary">
                 Pairwise Context: Prompt x, Completion Pair (yw, yl)
               </div>
             </div>
@@ -134,7 +134,7 @@ export const ArmArchitectureDiagram: React.FC = () => {
               </div>
               <div>
                 <div className="flex items-center gap-2">
-                  <span className="text-base font-bold text-white font-display">
+                  <span className="text-base font-bold text-ink-primary font-display">
                     Qwen3-8B Foundation Backbone
                   </span>
                   <Badge variant="violet" size="sm">
@@ -177,8 +177,8 @@ export const ArmArchitectureDiagram: React.FC = () => {
                   onClick={() => setSelectedDim(dim.id)}
                   className={`p-3 rounded-lg border text-left transition-all font-mono text-xs ${
                     isSelected
-                      ? 'bg-accent-blue/15 border-accent-blue text-white shadow-md shadow-accent-blue/10 ring-1 ring-accent-blue/50'
-                      : 'bg-background-card border-border/80 text-scientific-slate hover:border-slate-600 hover:text-white'
+                      ? 'bg-accent-blue/15 border-accent-blue text-ink-primary shadow-md shadow-accent-blue/10 ring-1 ring-accent-blue/50'
+                      : 'bg-background-card border-border/80 text-scientific-slate hover:border-border-strong hover:text-ink-primary'
                   }`}
                 >
                   <div className="text-[10px] text-scientific-muted mb-1">DIMENSION</div>
@@ -191,7 +191,7 @@ export const ArmArchitectureDiagram: React.FC = () => {
           {/* Active Dimension Details Box */}
           <div className="mt-4 p-4 rounded-xl bg-background-elevated/80 border border-accent-blue/30 transition-all">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-2">
-              <h4 className="text-sm font-bold text-white flex items-center gap-2 font-display">
+              <h4 className="text-sm font-bold text-ink-primary flex items-center gap-2 font-display">
                 <ShieldCheck className="w-4 h-4 text-accent-cyan" />
                 <span>{currentDetail.name}</span>
               </h4>
@@ -207,7 +207,7 @@ export const ArmArchitectureDiagram: React.FC = () => {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs font-mono pt-2 border-t border-border/60">
               <div className="bg-background-deep p-2.5 rounded border border-border">
                 <span className="text-scientific-muted block text-[10px]">PREVENTS VULNERABILITY:</span>
-                <span className="text-amber-300/90">{currentDetail.mitigates}</span>
+                <span className="text-amber-800/90">{currentDetail.mitigates}</span>
               </div>
               <div className="bg-background-deep p-2.5 rounded border border-border">
                 <span className="text-scientific-muted block text-[10px]">PREFERENCE OBJECTIVE:</span>
@@ -224,12 +224,12 @@ export const ArmArchitectureDiagram: React.FC = () => {
         {/* Step 4: Consistency & Output */}
         <div className="bg-background-card/90 border border-border rounded-xl p-4 flex flex-col md:flex-row items-center justify-between gap-4">
           <div className="flex items-center gap-3">
-            <div className="w-8 h-8 rounded-lg bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-400 font-mono font-bold text-xs">
+            <div className="w-8 h-8 rounded-lg bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-700 font-mono font-bold text-xs">
               OUT
             </div>
             <div>
               <div className="text-xs font-mono text-scientific-muted uppercase">Output Layer</div>
-              <div className="text-sm font-semibold text-white">
+              <div className="text-sm font-semibold text-ink-primary">
                 Multi-Dimensional Vector r(x, y) ∈ ℝ⁶ + Consistency Loss Regularization
               </div>
             </div>

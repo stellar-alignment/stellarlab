@@ -58,7 +58,7 @@ export const Researcher: React.FC = () => {
     },
     {
       category: 'Systems & Compute',
-      icon: <Terminal className="w-4 h-4 text-emerald-400" />,
+      icon: <Terminal className="w-4 h-4 text-emerald-700" />,
       skills: [
         'Python, PyTorch',
         'Hugging Face (transformers, peft)',
@@ -78,7 +78,7 @@ export const Researcher: React.FC = () => {
           <Badge variant="blue" size="sm">
             INDEPENDENT AI RESEARCHER
           </Badge>
-          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white tracking-tight mt-3 mb-3 font-display">
+          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-ink-primary tracking-tight mt-3 mb-3 font-display">
             Pradeep L
           </h1>
           <p className="text-base sm:text-lg font-mono text-accent-cyan mb-3">
@@ -94,7 +94,7 @@ export const Researcher: React.FC = () => {
               href="https://github.com/pradeep-016"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-background-surface/80 border border-border hover:border-accent-blue text-sm font-medium text-white transition-all duration-200 hover:shadow-lg hover:shadow-accent-blue/10"
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-background-surface/80 border border-border hover:border-accent-blue text-sm font-medium text-ink-primary transition-all duration-200 hover:shadow-lg hover:shadow-accent-blue/10"
             >
               <Github className="w-4 h-4 text-accent-blue" />
               <span>GitHub</span>
@@ -105,7 +105,7 @@ export const Researcher: React.FC = () => {
               href="https://huggingface.co/Pradeep016"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-background-surface/80 border border-border hover:border-amber-400 text-sm font-medium text-white transition-all duration-200 hover:shadow-lg hover:shadow-amber-400/10"
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-background-surface/80 border border-border hover:border-amber-400 text-sm font-medium text-ink-primary transition-all duration-200 hover:shadow-lg hover:shadow-amber-400/10"
             >
               <span className="text-base leading-none">🤗</span>
               <span>Hugging Face</span>
@@ -116,9 +116,9 @@ export const Researcher: React.FC = () => {
               href="https://linkedin.com/in/pradeep016/"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-background-surface/80 border border-border hover:border-sky-400 text-sm font-medium text-white transition-all duration-200 hover:shadow-lg hover:shadow-sky-400/10"
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-background-surface/80 border border-border hover:border-sky-400 text-sm font-medium text-ink-primary transition-all duration-200 hover:shadow-lg hover:shadow-sky-400/10"
             >
-              <Linkedin className="w-4 h-4 text-sky-400" />
+              <Linkedin className="w-4 h-4 text-accent-blue" />
               <span>LinkedIn</span>
               <ExternalLink className="w-3 h-3 text-scientific-muted" />
             </a>
@@ -127,7 +127,7 @@ export const Researcher: React.FC = () => {
             <div className="inline-flex items-center rounded-xl bg-accent-blue/10 border border-accent-blue/30 overflow-hidden">
               <a
                 href={`mailto:${siteConfig.contactEmail}`}
-                className="inline-flex items-center gap-2 px-4 py-2 text-sm font-mono text-accent-blue hover:text-white transition-colors"
+                className="inline-flex items-center gap-2 px-4 py-2 text-sm font-mono text-accent-blue hover:text-ink-primary transition-colors"
                 title={`Send email to ${siteConfig.contactEmail}`}
               >
                 <Mail className="w-4 h-4" />
@@ -135,11 +135,11 @@ export const Researcher: React.FC = () => {
               </a>
               <button
                 onClick={copyEmail}
-                className="px-3 py-2 border-l border-accent-blue/20 hover:bg-accent-blue/20 text-accent-blue hover:text-white transition-colors"
+                className="px-3 py-2 border-l border-accent-blue/20 hover:bg-accent-blue/20 text-accent-blue hover:text-ink-primary transition-colors"
                 title="Copy email to clipboard"
               >
                 {copiedEmail ? (
-                  <Check className="w-3.5 h-3.5 text-emerald-400" />
+                  <Check className="w-3.5 h-3.5 text-emerald-700" />
                 ) : (
                   <Copy className="w-3.5 h-3.5" />
                 )}
@@ -154,7 +154,7 @@ export const Researcher: React.FC = () => {
             <span className="text-xs font-mono text-accent-cyan uppercase tracking-wider block mb-3">
               ABOUT ME
             </span>
-            <h2 className="text-2xl sm:text-3xl font-bold text-white mb-6 font-display">
+            <h2 className="text-2xl sm:text-3xl font-bold text-ink-primary mb-6 font-display">
               Background & Overview
             </h2>
             <div className="space-y-4 text-scientific-slate text-sm sm:text-base leading-relaxed">
@@ -162,7 +162,7 @@ export const Researcher: React.FC = () => {
                 I am an independent AI researcher working on empirical AI safety, alignment, and evaluator reliability. My work focuses on investigating how learned reward models, verifiers, and automated objectives fail when subjected to optimization pressure and test-time search.
               </p>
               <p>
-                To address vulnerability to stylistic heuristics and length bias in scalar reward models, I developed <strong className="text-white">STELLAR-ARM</strong>—a multi-dimensional associative reward architecture that supervises six decomposed rubric dimensions using directional causal attention masking and Softmin-based monotonicity constraints.
+                To address vulnerability to stylistic heuristics and length bias in scalar reward models, I developed <strong className="text-ink-primary">STELLAR-ARM</strong>—a multi-dimensional associative reward architecture that supervises six decomposed rubric dimensions using directional causal attention masking and Softmin-based monotonicity constraints.
               </p>
               <p>
                 My methodology emphasizes controlled empirical evaluation, paired bootstrap hypothesis testing with multiple-testing corrections, and reproducible evaluation pipelines designed to run efficiently on compute-constrained hardware (dual NVIDIA T4 GPUs).
@@ -178,7 +178,7 @@ export const Researcher: React.FC = () => {
               CORE INVESTIGATIONS
             </span>
           </div>
-          <h2 className="text-2xl sm:text-3xl font-bold text-white mb-8 font-display">
+          <h2 className="text-2xl sm:text-3xl font-bold text-ink-primary mb-8 font-display">
             Research Interests
           </h2>
 
@@ -190,7 +190,7 @@ export const Researcher: React.FC = () => {
                   <ShieldCheck className="w-5 h-5" />
                 </div>
                 <div>
-                  <h3 className="text-lg font-bold text-white font-display group-hover:text-accent-blue transition-colors">
+                  <h3 className="text-lg font-bold text-ink-primary font-display group-hover:text-accent-blue transition-colors">
                     Reward Modeling & Preference Learning
                   </h3>
                   <span className="text-xs font-mono text-scientific-muted">
@@ -217,7 +217,7 @@ export const Researcher: React.FC = () => {
                   <Cpu className="w-5 h-5" />
                 </div>
                 <div>
-                  <h3 className="text-lg font-bold text-white font-display group-hover:text-accent-cyan transition-colors">
+                  <h3 className="text-lg font-bold text-ink-primary font-display group-hover:text-accent-cyan transition-colors">
                     Evaluator Reliability & Search Dynamics
                   </h3>
                   <span className="text-xs font-mono text-scientific-muted">
@@ -244,7 +244,7 @@ export const Researcher: React.FC = () => {
                   <AlertTriangle className="w-5 h-5" />
                 </div>
                 <div>
-                  <h3 className="text-lg font-bold text-white font-display group-hover:text-amber-400 transition-colors">
+                  <h3 className="text-lg font-bold text-ink-primary font-display group-hover:text-amber-400 transition-colors">
                     Goodhart Divergence & Objective Gaming
                   </h3>
                   <span className="text-xs font-mono text-scientific-muted">
@@ -271,7 +271,7 @@ export const Researcher: React.FC = () => {
                   <LineChart className="w-5 h-5" />
                 </div>
                 <div>
-                  <h3 className="text-lg font-bold text-white font-display group-hover:text-accent-violet transition-colors">
+                  <h3 className="text-lg font-bold text-ink-primary font-display group-hover:text-accent-violet transition-colors">
                     Empirical Rigor & Constrained-Compute Evaluation
                   </h3>
                   <span className="text-xs font-mono text-scientific-muted">
@@ -300,7 +300,7 @@ export const Researcher: React.FC = () => {
               EMPIRICAL RESEARCH PROJECTS
             </span>
           </div>
-          <h2 className="text-2xl sm:text-3xl font-bold text-white mb-8 font-display">
+          <h2 className="text-2xl sm:text-3xl font-bold text-ink-primary mb-8 font-display">
             Research Projects & Artifacts
           </h2>
 
@@ -327,7 +327,7 @@ export const Researcher: React.FC = () => {
                 </a>
               </div>
 
-              <h3 className="text-2xl sm:text-3xl font-bold text-white mb-2 font-display">
+              <h3 className="text-2xl sm:text-3xl font-bold text-ink-primary mb-2 font-display">
                 Associative Reward Model (ARM) – STELLAR
               </h3>
 
@@ -355,18 +355,18 @@ export const Researcher: React.FC = () => {
               {/* Resume Bullets */}
               <ul className="space-y-3 text-sm text-scientific-slate leading-relaxed mb-6 list-disc list-inside">
                 <li>
-                  <strong className="text-white">Multi-Dimensional Reward Architecture:</strong> Designed an associative reward framework supervising six rubric dimensions (Instruction Adherence, Relevance, Completeness, Reasoning Validity, Task Correctness, and Communication Quality), using directional causal DAG query routing, softmin monotonicity gating, and softplus-activated gatekeeper veto penalties.
+                  <strong className="text-ink-primary">Multi-Dimensional Reward Architecture:</strong> Designed an associative reward framework supervising six rubric dimensions (Instruction Adherence, Relevance, Completeness, Reasoning Validity, Task Correctness, and Communication Quality), using directional causal DAG query routing, softmin monotonicity gating, and softplus-activated gatekeeper veto penalties.
                 </li>
                 <li>
-                  <strong className="text-white">Parameter-Efficient Adaptation & Model Release:</strong> Adapted an open Qwen3-8B foundation with 4-bit NF4 QLoRA and standalone FP16 weights on dual NVIDIA T4 GPUs over 7,500 curated preference pairs across 7 alignment regimes, with zero train-test benchmark overlap verified by cryptographic hash auditing.
+                  <strong className="text-ink-primary">Parameter-Efficient Adaptation & Model Release:</strong> Adapted an open Qwen3-8B foundation with 4-bit NF4 QLoRA and standalone FP16 weights on dual NVIDIA T4 GPUs over 7,500 curated preference pairs across 7 alignment regimes, with zero train-test benchmark overlap verified by cryptographic hash auditing.
                 </li>
                 <li>
-                  <strong className="text-white">Comprehensive Benchmark Evaluations:</strong> Evaluated using official open-source harnesses under deterministic greedy decoding across four standard alignment and reasoning benchmarks:
+                  <strong className="text-ink-primary">Comprehensive Benchmark Evaluations:</strong> Evaluated using official open-source harnesses under deterministic greedy decoding across four standard alignment and reasoning benchmarks:
                   <ul className="mt-2 ml-5 space-y-1.5 list-none text-xs text-scientific-slate">
-                    <li>• <span className="text-white font-medium">RewardBench 1:</span> <span className="text-accent-blue font-mono font-bold">89.08%</span> Subset Macro-Average (<span className="font-mono">85.52%</span> 50/50 Math+Code weighted; Chat: 92.36%, Chat Hard: 83.20%, Safety: 90.21%, Reasoning: 90.54%).</li>
-                    <li>• <span className="text-white font-medium">RewardBench 2:</span> <span className="text-accent-cyan font-mono font-bold">74.20%</span> Overall Macro-Average across 1,865 prompts and 8,977 completions across 6 domains (Factuality: 66.95%, Math: 65.03%, Safety: 93.33%, Focus: 96.97%).</li>
-                    <li>• <span className="text-white font-medium">RM-Bench:</span> <span className="text-accent-violet font-mono font-bold">74.88%</span> Overall Average across 1,327 prompts in a 3×3 style matrix (Easy: 82.69%, Normal: 76.44%, Hard Style-Trap: 65.51%).</li>
-                    <li>• <span className="text-white font-medium">JudgeBench:</span> <span className="text-emerald-400 font-mono font-bold">62.50%</span> Overall Micro-Average across 620 pairs (GPT-4o split: 63.71%, Claude-3.5 split: 60.93%; Math: 74.11%, Coding: 65.07%).</li>
+                    <li>• <span className="text-ink-primary font-medium">RewardBench 1:</span> <span className="text-accent-blue font-mono font-bold">89.08%</span> Subset Macro-Average (<span className="font-mono">85.52%</span> 50/50 Math+Code weighted; Chat: 92.36%, Chat Hard: 83.20%, Safety: 90.21%, Reasoning: 90.54%).</li>
+                    <li>• <span className="text-ink-primary font-medium">RewardBench 2:</span> <span className="text-accent-cyan font-mono font-bold">74.20%</span> Overall Macro-Average across 1,865 prompts and 8,977 completions across 6 domains (Factuality: 66.95%, Math: 65.03%, Safety: 93.33%, Focus: 96.97%).</li>
+                    <li>• <span className="text-ink-primary font-medium">RM-Bench:</span> <span className="text-accent-violet font-mono font-bold">74.88%</span> Overall Average across 1,327 prompts in a 3×3 style matrix (Easy: 82.69%, Normal: 76.44%, Hard Style-Trap: 65.51%).</li>
+                    <li>• <span className="text-ink-primary font-medium">JudgeBench:</span> <span className="text-emerald-700 font-mono font-bold">62.50%</span> Overall Micro-Average across 620 pairs (GPT-4o split: 63.71%, Claude-3.5 split: 60.93%; Math: 74.11%, Coding: 65.07%).</li>
                   </ul>
                 </li>
               </ul>
@@ -375,7 +375,7 @@ export const Researcher: React.FC = () => {
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 bg-background-deep/60 p-4 rounded-xl border border-border">
                 <div className="p-2.5 rounded-lg bg-background-card/50 border border-border/50">
                   <div className="flex items-baseline justify-between mb-1">
-                    <span className="text-xs font-medium text-white">RewardBench 1</span>
+                    <span className="text-xs font-medium text-ink-primary">RewardBench 1</span>
                     <span className="text-base font-bold font-mono text-accent-blue">89.08%</span>
                   </div>
                   <p className="text-[10px] text-scientific-muted leading-relaxed">
@@ -384,7 +384,7 @@ export const Researcher: React.FC = () => {
                 </div>
                 <div className="p-2.5 rounded-lg bg-background-card/50 border border-border/50">
                   <div className="flex items-baseline justify-between mb-1">
-                    <span className="text-xs font-medium text-white">RewardBench 2</span>
+                    <span className="text-xs font-medium text-ink-primary">RewardBench 2</span>
                     <span className="text-base font-bold font-mono text-accent-cyan">74.20%</span>
                   </div>
                   <p className="text-[10px] text-scientific-muted leading-relaxed">
@@ -393,7 +393,7 @@ export const Researcher: React.FC = () => {
                 </div>
                 <div className="p-2.5 rounded-lg bg-background-card/50 border border-border/50">
                   <div className="flex items-baseline justify-between mb-1">
-                    <span className="text-xs font-medium text-white">RM-Bench</span>
+                    <span className="text-xs font-medium text-ink-primary">RM-Bench</span>
                     <span className="text-base font-bold font-mono text-accent-violet">74.88%</span>
                   </div>
                   <p className="text-[10px] text-scientific-muted leading-relaxed">
@@ -402,8 +402,8 @@ export const Researcher: React.FC = () => {
                 </div>
                 <div className="p-2.5 rounded-lg bg-background-card/50 border border-border/50">
                   <div className="flex items-baseline justify-between mb-1">
-                    <span className="text-xs font-medium text-white">JudgeBench</span>
-                    <span className="text-base font-bold font-mono text-emerald-400">62.50%</span>
+                    <span className="text-xs font-medium text-ink-primary">JudgeBench</span>
+                    <span className="text-base font-bold font-mono text-emerald-700">62.50%</span>
                   </div>
                   <p className="text-[10px] text-scientific-muted leading-relaxed">
                     Micro-Avg across 620 pairs (Math 74.1%, Coding 65.1%, Reasoning 60.4%).
@@ -427,7 +427,7 @@ export const Researcher: React.FC = () => {
                   href="https://github.com/pradeep-016"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-background-elevated hover:bg-slate-800 border border-border text-xs font-mono text-white transition-all duration-200"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-background-elevated hover:bg-background-deep border border-border text-xs font-mono text-ink-primary transition-all duration-200"
                 >
                   <FileText className="w-3.5 h-3.5 text-accent-blue" />
                   <span>Replication Pipeline</span>
@@ -435,7 +435,7 @@ export const Researcher: React.FC = () => {
                 </a>
               </div>
 
-              <h3 className="text-2xl sm:text-3xl font-bold text-white mb-2 font-display">
+              <h3 className="text-2xl sm:text-3xl font-bold text-ink-primary mb-2 font-display">
                 Evaluator Reliability Under Test-Time Scaling
               </h3>
               <p className="text-xs sm:text-sm font-mono text-accent-blue mb-4">
@@ -466,16 +466,16 @@ export const Researcher: React.FC = () => {
               {/* Resume Bullets */}
               <ul className="space-y-3 text-sm text-scientific-slate leading-relaxed mb-6 list-disc list-inside">
                 <li>
-                  <strong className="text-white">Controlled Candidate Pools:</strong> Constructed controlled evaluation pipelines on fixed candidate pools across 3 generator models to control for candidate-generation variation when analyzing evaluator selection behavior on GSM8K (exact-match) and HumanEval (functional execution).
+                  <strong className="text-ink-primary">Controlled Candidate Pools:</strong> Constructed controlled evaluation pipelines on fixed candidate pools across 3 generator models to control for candidate-generation variation when analyzing evaluator selection behavior on GSM8K (exact-match) and HumanEval (functional execution).
                 </li>
                 <li>
-                  <strong className="text-white">Observed Goodhart Divergence:</strong> Observed generator-dependent Goodhart divergence: on GSM8K, Llama-3.1-8B-Instruct accuracy under DeepSeek-PRM selection peaked at <span className="text-emerald-400 font-bold font-mono">80.4% at N = 8</span> and declined to <span className="text-rose-400 font-bold font-mono">72.2% at N = 256</span>, despite strictly increasing evaluator score margins.
+                  <strong className="text-ink-primary">Observed Goodhart Divergence:</strong> Observed generator-dependent Goodhart divergence: on GSM8K, Llama-3.1-8B-Instruct accuracy under DeepSeek-PRM selection peaked at <span className="text-emerald-700 font-bold font-mono">80.4% at N = 8</span> and declined to <span className="text-rose-400 font-bold font-mono">72.2% at N = 256</span>, despite strictly increasing evaluator score margins.
                 </li>
                 <li>
-                  <strong className="text-white">Statistical Verification:</strong> Applied paired bootstrap hypothesis tests and multiple-testing corrections (Holm-Bonferroni) to verify the statistical significance of evaluator score differences across selection budgets.
+                  <strong className="text-ink-primary">Statistical Verification:</strong> Applied paired bootstrap hypothesis tests and multiple-testing corrections (Holm-Bonferroni) to verify the statistical significance of evaluator score differences across selection budgets.
                 </li>
                 <li>
-                  <strong className="text-white">Peer Recognition:</strong> Accepted as a workshop paper at the AIAS 2026 Workshop on Lifelong Agents: Learning, Aligning, and Evolving (LLA).
+                  <strong className="text-ink-primary">Peer Recognition:</strong> Accepted as a workshop paper at the AIAS 2026 Workshop on Lifelong Agents: Learning, Aligning, and Evolving (LLA).
                 </li>
               </ul>
 
@@ -487,7 +487,7 @@ export const Researcher: React.FC = () => {
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div className="flex items-center justify-between border-b sm:border-b-0 sm:border-r border-border/60 pb-2 sm:pb-0 sm:pr-4">
                     <span className="text-xs text-scientific-slate">Selection @ N = 8:</span>
-                    <span className="text-base font-bold font-mono text-emerald-400">80.4% Accuracy</span>
+                    <span className="text-base font-bold font-mono text-emerald-700">80.4% Accuracy</span>
                   </div>
                   <div className="flex items-center justify-between">
                     <span className="text-xs text-scientific-slate">Selection @ N = 256:</span>
@@ -515,7 +515,7 @@ export const Researcher: React.FC = () => {
                   href="https://github.com/pradeep-016"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-background-elevated hover:bg-slate-800 border border-border text-xs font-mono text-white transition-all duration-200"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-background-elevated hover:bg-background-deep border border-border text-xs font-mono text-ink-primary transition-all duration-200"
                 >
                   <Github className="w-3.5 h-3.5 text-accent-cyan" />
                   <span>Research Code</span>
@@ -523,7 +523,7 @@ export const Researcher: React.FC = () => {
                 </a>
               </div>
 
-              <h3 className="text-2xl sm:text-3xl font-bold text-white mb-2 font-display">
+              <h3 className="text-2xl sm:text-3xl font-bold text-ink-primary mb-2 font-display">
                 Proxy Overoptimization Under Selection Pressure
               </h3>
               <p className="text-xs sm:text-sm font-mono text-accent-cyan mb-4">
@@ -553,20 +553,20 @@ export const Researcher: React.FC = () => {
               {/* Resume Bullets */}
               <ul className="space-y-3 text-sm text-scientific-slate leading-relaxed mb-6 list-disc list-inside">
                 <li>
-                  <strong className="text-white">Proxy-Score Behavior Auditing:</strong> Analyzed proxy-score behavior under Best-of-N selection across 500 HelpSteer prompts, observing mean independent LLM-judge scores increase from <span className="font-mono text-white font-semibold">4.05 at N = 1</span> to <span className="font-mono text-emerald-400 font-semibold">4.49 at N = 256</span> across 495 valid evaluations.
+                  <strong className="text-ink-primary">Proxy-Score Behavior Auditing:</strong> Analyzed proxy-score behavior under Best-of-N selection across 500 HelpSteer prompts, observing mean independent LLM-judge scores increase from <span className="font-mono text-ink-primary font-semibold">4.05 at N = 1</span> to <span className="font-mono text-emerald-700 font-semibold">4.49 at N = 256</span> across 495 valid evaluations.
                 </li>
                 <li>
-                  <strong className="text-white">Decoupling Dynamics:</strong> Investigated proxy gaming dynamics and metric saturation under search scaling using open-weight models and API-based evaluators to examine where proxy scores decouple from intended objectives.
+                  <strong className="text-ink-primary">Decoupling Dynamics:</strong> Investigated proxy gaming dynamics and metric saturation under search scaling using open-weight models and API-based evaluators to examine where proxy scores decouple from intended objectives.
                 </li>
                 <li>
-                  <strong className="text-white">Empirical Insights:</strong> Mapped trajectory boundaries where length biases and superficial style cues masquerade as genuine alignment progress under aggressive selection budgets.
+                  <strong className="text-ink-primary">Empirical Insights:</strong> Mapped trajectory boundaries where length biases and superficial style cues masquerade as genuine alignment progress under aggressive selection budgets.
                 </li>
               </ul>
 
               {/* Empirical Metric Box */}
               <div className="bg-background-deep/60 p-4 rounded-xl border border-border flex items-center justify-between">
                 <div>
-                  <span className="text-xs font-medium text-white">Mean Independent LLM-Judge Score:</span>
+                  <span className="text-xs font-medium text-ink-primary">Mean Independent LLM-Judge Score:</span>
                   <div className="text-xs text-scientific-muted mt-0.5">Across 495 valid HelpSteer evaluations</div>
                 </div>
                 <div className="text-right">
@@ -586,7 +586,7 @@ export const Researcher: React.FC = () => {
               TECHNICAL COMPETENCIES
             </span>
           </div>
-          <h2 className="text-2xl sm:text-3xl font-bold text-white mb-8 font-display">
+          <h2 className="text-2xl sm:text-3xl font-bold text-ink-primary mb-8 font-display">
             Technical Skills & Methodologies
           </h2>
 
@@ -594,14 +594,14 @@ export const Researcher: React.FC = () => {
             {technicalSkills.map((section) => (
               <div
                 key={section.category}
-                className="bg-background-surface/80 border border-border rounded-xl p-6 backdrop-blur-md flex flex-col justify-between hover:border-slate-600 transition-colors"
+                className="bg-background-surface/80 border border-border rounded-xl p-6 backdrop-blur-md flex flex-col justify-between hover:border-border-strong transition-colors"
               >
                 <div>
                   <div className="flex items-center gap-3 mb-4">
                     <div className="w-8 h-8 rounded-lg bg-background-deep border border-border flex items-center justify-center">
                       {section.icon}
                     </div>
-                    <h3 className="text-sm font-semibold text-white font-display">
+                    <h3 className="text-sm font-semibold text-ink-primary font-display">
                       {section.category}
                     </h3>
                   </div>
@@ -627,7 +627,7 @@ export const Researcher: React.FC = () => {
               ACADEMIC BACKGROUND
             </span>
           </div>
-          <h2 className="text-2xl sm:text-3xl font-bold text-white mb-8 font-display">
+          <h2 className="text-2xl sm:text-3xl font-bold text-ink-primary mb-8 font-display">
             Education
           </h2>
 
@@ -638,7 +638,7 @@ export const Researcher: React.FC = () => {
                   <GraduationCap className="w-6 h-6 text-accent-blue" />
                 </div>
                 <div>
-                  <h3 className="text-lg sm:text-xl font-bold text-white font-display">
+                  <h3 className="text-lg sm:text-xl font-bold text-ink-primary font-display">
                     Erode Sengunthar Engineering College
                   </h3>
                   <p className="text-sm text-scientific-slate mt-1">
@@ -664,7 +664,7 @@ export const Researcher: React.FC = () => {
           <span className="text-xs font-mono text-accent-blue uppercase tracking-wider block mb-2">
             ACADEMIC & RESEARCH CORRESPONDENCE
           </span>
-          <h2 className="text-2xl sm:text-3xl font-bold text-white mb-4 font-display">
+          <h2 className="text-2xl sm:text-3xl font-bold text-ink-primary mb-4 font-display">
             Research Collaborations
           </h2>
           <p className="text-sm text-scientific-slate leading-relaxed mb-6 max-w-xl mx-auto">
@@ -684,13 +684,13 @@ export const Researcher: React.FC = () => {
 
             <button
               onClick={copyEmail}
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-background-deep hover:bg-slate-800 border border-border text-xs font-mono text-scientific-slate hover:text-white transition-colors"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-background-deep hover:bg-background-deep border border-border text-xs font-mono text-scientific-slate hover:text-ink-primary transition-colors"
               title="Copy direct email address"
             >
               {copiedEmail ? (
                 <>
-                  <Check className="w-4 h-4 text-emerald-400" />
-                  <span className="text-emerald-400 font-semibold">Copied to Clipboard</span>
+                  <Check className="w-4 h-4 text-emerald-700" />
+                  <span className="text-emerald-700 font-semibold">Copied to Clipboard</span>
                 </>
               ) : (
                 <>

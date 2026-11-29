@@ -2,7 +2,7 @@ import React from 'react';
 import { Publication } from '../../types';
 import { Card } from '../common/Card';
 import { Badge } from '../common/Badge';
-import { FileText, Github, Award, Sparkles } from 'lucide-react';
+import { FileText, Github, ExternalLink } from 'lucide-react';
 
 interface PublicationCardProps {
   publication: Publication;
@@ -10,46 +10,37 @@ interface PublicationCardProps {
 
 export const PublicationCard: React.FC<PublicationCardProps> = ({ publication }) => {
   return (
-    <Card className="hover:border-accent-blue/50 p-6 md:p-8">
-      {/* Category & Status */}
+    <Card className="p-6 md:p-7">
       <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
         <Badge
-          variant={publication.category === 'workshop' ? 'blue' : 'violet'}
+          variant={publication.category === 'workshop' ? 'emerald' : 'slate'}
           size="sm"
-          icon={<Award className="w-3.5 h-3.5" />}
         >
           {publication.categoryLabel}
         </Badge>
-        <span className="text-xs font-mono text-scientific-muted">
-          Year {publication.year}
+        <span className="text-xs font-mono text-ink-muted">
+          {publication.year}
         </span>
       </div>
 
-      {/* Title */}
-      <h3 className="text-xl sm:text-2xl font-bold text-white mb-2 font-display">
+      <h3 className="text-xl sm:text-2xl font-semibold text-ink-primary mb-2 font-display leading-snug">
         {publication.title}
       </h3>
 
-      {/* Venue & Authors */}
-      <div className="text-xs sm:text-sm font-mono text-accent-cyan mb-1">
+      <div className="text-xs text-accent-cyan font-medium mb-1">
         {publication.venue}
       </div>
       {publication.authors && (
-        <div className="text-xs font-mono text-scientific-muted mb-4">
-          Author: {Array.isArray(publication.authors) ? publication.authors.join(', ') : publication.authors}
+        <div className="text-xs text-ink-muted mb-4">
+          {Array.isArray(publication.authors) ? publication.authors.join(', ') : publication.authors}
         </div>
       )}
 
-      {/* Abstract */}
-      <div className="text-xs sm:text-sm text-scientific-slate leading-relaxed mb-6 bg-background-deep/50 p-4 rounded-xl border border-border/80">
-        <span className="text-[10px] font-mono uppercase tracking-wider text-scientific-muted block mb-1">
-          ABSTRACT
-        </span>
-        <p>{publication.abstract}</p>
-      </div>
+      <p className="text-sm text-ink-secondary leading-relaxed mb-5 bg-background p-4 rounded-md border border-border">
+        {publication.abstract}
+      </p>
 
-      {/* Keywords */}
-      <div className="flex flex-wrap gap-1.5 mb-6">
+      <div className="flex flex-wrap gap-1.5 mb-5">
         {publication.keywords.map((kw) => (
           <Badge key={kw} variant="slate" size="sm">
             {kw}
@@ -57,15 +48,14 @@ export const PublicationCard: React.FC<PublicationCardProps> = ({ publication })
         ))}
       </div>
 
-      {/* Links (strictly NO BibTeX) */}
-      <div className="pt-4 border-t border-border/60 flex flex-wrap items-center justify-between gap-3 text-xs font-mono">
-        <div className="flex flex-wrap items-center gap-3">
+      <div className="pt-4 border-t border-border flex flex-wrap items-center justify-between gap-3 text-xs">
+        <div className="flex flex-wrap items-center gap-4">
           {publication.links.pdf && publication.links.pdf !== '#' && (
             <a
               href={publication.links.pdf}
-              className="inline-flex items-center gap-1.5 text-accent-blue hover:text-sky-300 font-semibold"
+              className="inline-flex items-center gap-1.5 text-accent-blue hover:text-accent-blue-hover font-medium"
             >
-              <FileText className="w-4 h-4" />
+              <FileText className="w-3.5 h-3.5" />
               <span>Paper PDF</span>
             </a>
           )}
@@ -74,10 +64,10 @@ export const PublicationCard: React.FC<PublicationCardProps> = ({ publication })
               href={publication.links.code}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 text-scientific-slate hover:text-white"
+              className="inline-flex items-center gap-1.5 text-ink-secondary hover:text-ink-primary"
             >
-              <Github className="w-4 h-4" />
-              <span>Replication Code</span>
+              <Github className="w-3.5 h-3.5" />
+              <span>Replication code</span>
             </a>
           )}
           {publication.links.model && (
@@ -85,14 +75,14 @@ export const PublicationCard: React.FC<PublicationCardProps> = ({ publication })
               href={publication.links.model}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 text-accent-cyan hover:text-white"
+              className="inline-flex items-center gap-1.5 text-accent-blue hover:text-accent-blue-hover font-medium"
             >
-              <Sparkles className="w-4 h-4" />
-              <span>Model Weights</span>
+              <ExternalLink className="w-3.5 h-3.5" />
+              <span>Model weights</span>
             </a>
           )}
         </div>
-        <span className="text-[11px] text-scientific-muted font-mono">
+        <span className="text-xs text-ink-muted">
           {publication.status}
         </span>
       </div>

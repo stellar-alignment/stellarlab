@@ -60,7 +60,7 @@ export const RewardQualityDivergenceChart: React.FC = () => {
     .join(' ');
 
   return (
-    <div className="bg-background-surface/90 border border-border rounded-2xl p-6 md:p-8 backdrop-blur-md shadow-2xl">
+    <div className="bg-background-surface/90 border border-border rounded-2xl p-6 md:p-8 backdrop-blur-md ">
       {/* Header & Disclaimer */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-border">
         <div>
@@ -72,7 +72,7 @@ export const RewardQualityDivergenceChart: React.FC = () => {
               Not Experimental Data
             </span>
           </div>
-          <h3 className="text-xl md:text-2xl font-bold text-white font-display">
+          <h3 className="text-xl md:text-2xl font-bold text-ink-primary font-display">
             Reward–Quality Divergence Under Optimization
           </h3>
           <p className="text-xs sm:text-sm text-scientific-slate mt-1 max-w-xl">
@@ -86,7 +86,7 @@ export const RewardQualityDivergenceChart: React.FC = () => {
             className={`px-3 py-1.5 text-xs font-medium rounded-md transition-all ${
               activeTab === 'chart'
                 ? 'bg-accent-blue text-background-deep font-semibold shadow-sm'
-                : 'text-scientific-slate hover:text-white'
+                : 'text-scientific-slate hover:text-ink-primary'
             }`}
           >
             Interactive Curve
@@ -96,7 +96,7 @@ export const RewardQualityDivergenceChart: React.FC = () => {
             className={`px-3 py-1.5 text-xs font-medium rounded-md transition-all ${
               activeTab === 'theory'
                 ? 'bg-accent-blue text-background-deep font-semibold shadow-sm'
-                : 'text-scientific-slate hover:text-white'
+                : 'text-scientific-slate hover:text-ink-primary'
             }`}
           >
             Theoretical Basis
@@ -114,7 +114,7 @@ export const RewardQualityDivergenceChart: React.FC = () => {
                 <div className="text-xs font-mono text-scientific-muted uppercase tracking-wider">
                   Candidate Selection Budget (N)
                 </div>
-                <div className="text-lg font-bold text-white font-mono flex items-center gap-2">
+                <div className="text-lg font-bold text-ink-primary font-mono flex items-center gap-2">
                   <span>N = {budgetN} candidates</span>
                   {budgetN > 16 && (
                     <Badge variant="amber" size="sm">
@@ -138,7 +138,7 @@ export const RewardQualityDivergenceChart: React.FC = () => {
                   className={`px-2.5 py-1 text-xs font-mono rounded border transition-all ${
                     budgetN === n
                       ? 'bg-accent-blue/20 text-accent-blue border-accent-blue font-bold shadow-sm'
-                      : 'bg-background-surface text-scientific-slate border-border hover:border-slate-600'
+                      : 'bg-background-surface text-scientific-slate border-border hover:border-border-strong'
                   }`}
                 >
                   {n}
@@ -369,7 +369,7 @@ export const RewardQualityDivergenceChart: React.FC = () => {
           <div className="flex items-start gap-3">
             <Info className="w-5 h-5 text-accent-blue flex-shrink-0 mt-0.5" />
             <div>
-              <h4 className="font-semibold text-white text-base mb-1">
+              <h4 className="font-semibold text-ink-primary text-base mb-1">
                 Goodhart's Law & Optimization Decoupling
               </h4>
               <p>
@@ -393,7 +393,7 @@ export const RewardQualityDivergenceChart: React.FC = () => {
             </div>
           </div>
 
-          <div className="p-3 bg-amber-500/10 border border-amber-500/30 rounded-lg text-amber-200/90 text-xs flex items-center gap-2">
+          <div className="p-3 bg-amber-500/10 border border-amber-500/30 rounded-lg text-amber-900 text-xs flex items-center gap-2">
             <AlertCircle className="w-4 h-4 flex-shrink-0" />
             <span>
               <strong>Crucial Distinction:</strong> Reward–quality divergence denotes the measurable statistical separation of proxy and ground truth. It is not synonymous with deliberate adversarial hacking, though it often facilitates it.

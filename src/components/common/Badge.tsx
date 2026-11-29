@@ -11,30 +11,30 @@ interface BadgeProps {
 
 export const Badge: React.FC<BadgeProps> = ({
   children,
-  variant = 'blue',
-  size = 'md',
+  variant = 'slate',
+  size = 'sm',
   className,
   icon,
 }) => {
   const variantStyles = {
-    blue: 'bg-accent-blue/10 text-accent-blue border-accent-blue/30',
-    cyan: 'bg-accent-cyan/10 text-accent-cyan border-accent-cyan/30',
-    violet: 'bg-accent-violet/10 text-accent-violet border-accent-violet/30',
-    emerald: 'bg-emerald-500/10 text-emerald-400 border-emerald-500/30',
-    amber: 'bg-amber-500/10 text-amber-400 border-amber-500/30',
-    slate: 'bg-slate-800/60 text-scientific-slate border-slate-700/60',
-    outline: 'bg-transparent text-scientific-slate border-slate-700 hover:border-slate-600',
+    blue: 'bg-indigo-500/15 text-indigo-300 border-indigo-500/30',
+    cyan: 'bg-sky-500/15 text-sky-300 border-sky-500/30',
+    violet: 'bg-violet-500/15 text-violet-300 border-violet-500/30',
+    emerald: 'bg-teal-500/15 text-teal-300 border-teal-500/30',
+    amber: 'bg-rose-500/15 text-rose-300 border-rose-500/30',
+    slate: 'bg-background-elevated text-ink-secondary border-border',
+    outline: 'bg-transparent text-ink-secondary border-border',
   };
 
   const sizeStyles = {
-    sm: 'text-xs px-2.5 py-0.5 tracking-wider',
-    md: 'text-xs sm:text-sm px-3 py-1 tracking-wide',
+    sm: 'text-xs px-2.5 py-0.5',
+    md: 'text-xs px-3 py-1',
   };
 
   return (
     <span
       className={clsx(
-        'inline-flex items-center gap-1.5 font-medium rounded-full border transition-colors font-mono',
+        'inline-flex items-center gap-1.5 font-medium rounded-md border',
         variantStyles[variant],
         sizeStyles[size],
         className
@@ -45,4 +45,3 @@ export const Badge: React.FC<BadgeProps> = ({
     </span>
   );
 };
-

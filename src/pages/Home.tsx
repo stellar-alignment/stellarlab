@@ -1,323 +1,442 @@
-import React from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { useGSAP } from '@gsap/react';
 import { siteConfig } from '../config/site';
 import { researchDirections } from '../data/research';
 import { projects } from '../data/projects';
 import { publications } from '../data/publications';
 import { models } from '../data/models';
+import { SafetyNewsItem } from '../types';
 import { HeroConstellation } from '../components/visualizations/HeroConstellation';
 import { ResearchCard } from '../components/cards/ResearchCard';
 import { ProjectCard } from '../components/cards/ProjectCard';
 import { PublicationCard } from '../components/cards/PublicationCard';
 import { Badge } from '../components/common/Badge';
-import {
-  ArrowRight,
-  ChevronRight,
-} from 'lucide-react';
+import { ArrowRight, ExternalLink } from 'lucide-react';
+
+gsap.registerPlugin(ScrollTrigger);
 
 export const Home: React.FC = () => {
-  const foundingProject = projects[0]; // ARM
+  const pageRef = useRef<HTMLDivElement>(null);
+  const [latestNews, setLatestNews] = useState<SafetyNewsItem[]>([]);
+  const foundingProject = projects[0];
   const foundingPublication = publications[0];
   const featuredModel = models[0];
 
+  useEffect(() => {
+    fetch(`${import.meta.env.BASE_URL}data/news.json`)
+      .then((res) => (res.ok ? res.json() : []))
+      .then((data: SafetyNewsItem[]) => {
+        const sorted = [...data].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 4);
+        setLatestNews(sorted);
+      })
+      .catch(() => setLatestNews([]));
+  }, []);
+
+  useGSAP(
+    () => {
+      const mm = gsap.matchMedia();
+      mm.add('(prefers-reduced-motion: no-preference)', () => {
+        gsap.from('.hero-reveal', {
+          y: 16,
+          opacity: 0,
+          duration: 0.65,
+          stagger: 0.08,
+          ease: 'power2.out',
+          clearProps: 'transform,opacity',
+        });
+
+        gsap.from('.quote-panel', {
+          y: 20,
+          opacity: 0,
+          duration: 0.7,
+          ease: 'power2.out',
+          clearProps: 'transform,opacity',
+          scrollTrigger: {
+            trigger: '.quote-panel',
+            start: 'top 82%',
+            once: true,
+          },
+        });
+
+        gsap.from('.pillar-item', {
+          y: 20,
+          opacity: 0,
+          duration: 0.55,
+          stagger: 0.09,
+          ease: 'power2.out',
+          clearProps: 'transform,opacity',
+          scrollTrigger: {
+            trigger: '.pillars-grid',
+            start: 'top 82%',
+            once: true,
+          },
+        });
+
+        gsap.from('.output-card', {
+          y: 18,
+          opacity: 0,
+          duration: 0.6,
+          stagger: 0.12,
+          ease: 'power2.out',
+          clearProps: 'transform,opacity',
+          scrollTrigger: {
+            trigger: '.outputs-grid',
+            start: 'top 82%',
+            once: true,
+          },
+        });
+      });
+      return () => mm.revert();
+    },
+    { scope: pageRef }
+  );
+
   return (
-    <div className="relative">
-      {/* HERO SECTION */}
-      <section className="relative min-h-[92vh] flex items-center justify-center pt-28 pb-20 overflow-hidden">
-        {/* Three.js / Canvas Interactive Constellation Background */}
+    <div ref={pageRef} className="relative">
+      {/* HERO */}
+      <section className="relative pt-32 pb-20 md:pt-40 md:pb-24 border-b border-border overflow-hidden">
         <HeroConstellation />
 
-        {/* Content Container */}
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
-          {/* Subtle Institutional Label */}
-          <div className="inline-flex items-center gap-2 mb-6 animate-in fade-in duration-700">
-            <span className="h-1.5 w-1.5 rounded-full bg-accent-blue animate-pulse"></span>
-            <Badge variant="blue" size="md">
-              {siteConfig.foundingLabel}
-            </Badge>
-          </div>
+        <div className="max-w-6xl mx-auto px-5 sm:px-8 relative z-10">
+          <div className="max-w-3xl">
+            <p className="hero-reveal text-sm text-accent-blue font-medium mb-4">
+              Independent AI Safety &amp; Alignment Research
+            </p>
 
-          {/* Primary Headline */}
-          <h1 className="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight text-white max-w-5xl mx-auto leading-[1.1] mb-6 font-display">
-            Architecting Frontier AI from the Perspective of{' '}
-            <span className="bg-gradient-to-r from-accent-blue via-accent-cyan to-accent-violet bg-clip-text text-transparent">
-              Native Safety.
-            </span>
-          </h1>
+            <h1 className="hero-reveal text-4xl sm:text-5xl lg:text-[3.5rem] font-semibold text-ink-primary leading-[1.12] mb-6 font-display">
+              Architecting frontier AI from the perspective of native safety.
+            </h1>
 
-          {/* Supporting Statement */}
-          <p className="text-base sm:text-xl text-scientific-slate max-w-3xl mx-auto leading-relaxed mb-10">
-            Challenging the post-hoc alignment paradigm. We investigate how to engineer alignment, verifiable inference, and anti-gaming constraints directly into foundational training loops and network architectures from inception.
-          </p>
+            <p className="hero-reveal text-base sm:text-lg text-ink-secondary leading-relaxed mb-8 max-w-2xl">
+              Challenging the post-hoc alignment paradigm. We investigate how to engineer alignment, verifiable inference, and anti-gaming constraints directly into foundational training loops and network architectures from inception.
+            </p>
 
-          {/* Primary & Secondary CTAs */}
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4 max-w-md mx-auto">
-            <Link
-              to="/projects"
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl font-mono text-sm font-bold bg-accent-blue text-background-deep hover:bg-sky-300 shadow-lg shadow-accent-blue/20 hover:shadow-accent-blue/35 transition-all duration-200"
-            >
-              <span>Founding Architecture: ARM</span>
-              <ArrowRight className="w-4 h-4" />
-            </Link>
+            <div className="hero-reveal flex flex-wrap items-center gap-4">
+              <Link
+                to="/news"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-md text-sm font-medium bg-indigo-500 text-white hover:bg-indigo-400 transition-colors"
+              >
+                <span>Latest News &amp; Incident Tracker</span>
+                <ArrowRight className="w-4 h-4" />
+              </Link>
 
-            <Link
-              to="/research"
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl font-mono text-sm font-semibold bg-background-elevated hover:bg-slate-800 text-white border border-border hover:border-slate-600 transition-all duration-200"
-            >
-              <span>Frontier Safety Agenda</span>
-            </Link>
-          </div>
-
-          {/* Micro Telemetry Bar */}
-          <div className="mt-16 pt-8 border-t border-border/40 grid grid-cols-2 md:grid-cols-4 gap-4 max-w-4xl mx-auto text-left font-mono text-xs">
-            <div className="p-3 bg-background-surface/50 rounded-lg border border-border/60">
-              <span className="text-scientific-muted block text-[10px]">RESEARCH PARADIGM</span>
-              <span className="text-white font-semibold">Safety-First Inception</span>
-            </div>
-            <div className="p-3 bg-background-surface/50 rounded-lg border border-border/60">
-              <span className="text-scientific-muted block text-[10px]">FOUNDING ARCHITECTURE</span>
-              <span className="text-accent-blue font-semibold">Associative Reward Model</span>
-            </div>
-            <div className="p-3 bg-background-surface/50 rounded-lg border border-border/60">
-              <span className="text-scientific-muted block text-[10px]">EMPIRICAL DISCIPLINE</span>
-              <span className="text-accent-cyan font-semibold">Curated Corpora & Verifiers</span>
-            </div>
-            <div className="p-3 bg-background-surface/50 rounded-lg border border-border/60">
-              <span className="text-scientific-muted block text-[10px]">ACCESSIBLE EFFICIENCY</span>
-              <span className="text-accent-violet font-semibold">4-Bit NF4 QLoRA on 8B</span>
+              <Link
+                to="/projects"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-md text-sm font-medium bg-background-surface/90 text-ink-primary border border-border hover:border-border-strong transition-colors"
+              >
+                <span>Founding Architecture: ARM</span>
+              </Link>
             </div>
           </div>
+
+          {/* Hairline Summary Strip */}
+          <dl className="hero-reveal mt-16 pt-8 border-t border-border grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 text-sm">
+            <div>
+              <dt className="text-xs text-ink-muted mb-1">Research paradigm</dt>
+              <dd className="font-medium text-ink-primary">Safety-first inception</dd>
+            </div>
+            <div>
+              <dt className="text-xs text-ink-muted mb-1">Founding architecture</dt>
+              <dd className="font-medium text-ink-primary">Associative Reward Model</dd>
+            </div>
+            <div>
+              <dt className="text-xs text-ink-muted mb-1">Empirical discipline</dt>
+              <dd className="font-medium text-ink-primary">Curated corpora &amp; verifiers</dd>
+            </div>
+            <div>
+              <dt className="text-xs text-ink-muted mb-1">Accessible compute</dt>
+              <dd className="font-mono text-xs font-medium text-ink-primary pt-0.5">
+                4-bit NF4 QLoRA on 8B
+              </dd>
+            </div>
+          </dl>
         </div>
       </section>
 
-      {/* RESEARCH PHILOSOPHY & CENTRAL QUESTION */}
-      <section className="py-20 md:py-28 border-t border-border/80 bg-background-deep/40 relative">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-            <div className="lg:col-span-5 space-y-6">
-              <Badge variant="cyan" size="sm">
-                LAB'S VISION
-              </Badge>
-              <h2 className="text-3xl sm:text-4xl font-bold text-white tracking-tight font-display">
-                Moving Beyond the Post-Hoc RLHF Patch
+      {/* LATEST NEWS TRACKER PREVIEW */}
+      {latestNews.length > 0 && (
+        <section className="py-16 md:py-20 bg-background-surface/75 backdrop-blur-sm border-b border-border">
+          <div className="max-w-6xl mx-auto px-5 sm:px-8">
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+              <div>
+                <p className="text-xs font-mono text-ink-muted mb-1">Safety feed &amp; incident tracker</p>
+                <h2 className="text-2xl sm:text-3xl font-semibold text-ink-primary font-display">
+                  Latest AI alignment news and incidents
+                </h2>
+              </div>
+              <Link
+                to="/news"
+                className="inline-flex items-center gap-1.5 text-sm font-medium text-accent-blue hover:text-accent-blue-hover shrink-0"
+              >
+                <span>Full timeline &amp; eval registry</span>
+                <ArrowRight className="w-4 h-4" />
+              </Link>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              {latestNews.map((item) => (
+                <a
+                  key={item.id}
+                  href={item.sourceUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="bg-background-surface/90 border border-border rounded-lg p-5 hover:border-border-strong transition-all duration-150 hover:-translate-y-0.5 flex flex-col justify-between gap-3"
+                >
+                  <div>
+                    <div className="flex items-center justify-between gap-2 text-xs mb-2">
+                      <span className="font-mono text-ink-muted">{item.date}</span>
+                      <span className="text-xs text-accent-blue font-medium">{item.category}</span>
+                    </div>
+                    <h3 className="text-base font-semibold text-ink-primary font-display leading-snug mb-1.5">
+                      {item.title}
+                    </h3>
+                    <p className="text-xs text-ink-secondary line-clamp-2 leading-relaxed">
+                      {item.summary}
+                    </p>
+                  </div>
+                  <div className="text-[11px] font-mono text-ink-muted flex items-center justify-between pt-2 border-t border-border">
+                    <span>{item.sourceName}</span>
+                    <span>{item.sourceTier}</span>
+                  </div>
+                </a>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* CENTRAL QUESTION & PHILOSOPHY */}
+      <section className="py-20 md:py-24 bg-background-surface border-b border-border">
+        <div className="max-w-6xl mx-auto px-5 sm:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+            <div className="lg:col-span-5 space-y-5">
+              <p className="text-xs font-mono text-ink-muted">Vision</p>
+              <h2 className="text-3xl sm:text-4xl font-semibold text-ink-primary font-display leading-tight">
+                Moving beyond the post-hoc RLHF patch
               </h2>
-              <p className="text-base text-scientific-slate leading-relaxed">
-                Current frontier AI models treat alignment as an afterthought: pre-training an unconstrained black box on raw web text, then applying a superficial fine-tuning patch at the end. This post-hoc veneer routinely shatters under jailbreaks, sycophancy, and optimization pressure.
+              <p className="text-sm sm:text-base text-ink-secondary leading-relaxed">
+                Current frontier models often treat alignment as an afterthought: pre-training an unconstrained black box on raw web text, then applying a superficial fine-tuning patch at the end. This post-hoc veneer routinely degrades under jailbreaks, sycophancy, and optimization pressure.
               </p>
-              <p className="text-base text-scientific-slate leading-relaxed">
-                Stellar ASION pioneers a ground-up alternative: native alignment by design. We co-design training data curation, multi-dimensional supervision objectives, inference-time verification, and network architectures so that safety is intrinsic to the model from its first gradient update.
+              <p className="text-sm sm:text-base text-ink-secondary leading-relaxed">
+                Stellar Alignment investigates native alignment by design—co-designing training data curation, multi-dimensional supervision objectives, inference-time verification, and network architectures from the first gradient update.
               </p>
               <div className="pt-2">
                 <Link
                   to="/about"
-                  className="inline-flex items-center gap-2 text-sm font-mono font-semibold text-accent-blue hover:text-sky-300"
+                  className="inline-flex items-center gap-1.5 text-sm font-medium text-accent-blue hover:text-accent-blue-hover"
                 >
-                  <span>About Stellar ASION's mission & principles</span>
+                  <span>Mission and methodological principles</span>
                   <ArrowRight className="w-4 h-4" />
                 </Link>
               </div>
             </div>
 
-            {/* Central Question Feature Card */}
-            <div className="lg:col-span-7 bg-gradient-to-br from-background-surface via-background-card to-background-surface border border-accent-blue/30 rounded-2xl p-8 md:p-10 shadow-2xl relative overflow-hidden">
-              <div className="absolute top-0 right-0 w-64 h-64 bg-accent-blue/10 rounded-full blur-3xl pointer-events-none" />
+            <div className="quote-panel lg:col-span-7 bg-background border border-border rounded-lg p-8 md:p-10">
+              <p className="text-xs font-mono text-ink-muted mb-4">
+                Central research question
+              </p>
 
-              <span className="text-xs font-mono font-semibold text-accent-cyan uppercase tracking-widest block mb-4">
-                THE CENTRAL RESEARCH QUESTION
-              </span>
-
-              <blockquote className="text-2xl sm:text-3xl font-serif italic text-white leading-snug mb-8 border-l-2 border-accent-blue pl-6">
-                "{siteConfig.centralQuestion}"
+              <blockquote className="text-xl sm:text-2xl font-serif italic text-ink-primary leading-snug mb-8 border-l-2 border-accent-blue pl-5">
+                “{siteConfig.centralQuestion}”
               </blockquote>
 
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-4 border-t border-border/80 text-xs font-mono">
+              <dl className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-6 border-t border-border text-xs">
                 <div>
-                  <span className="text-scientific-muted block">INVESTIGATION AXIS 1</span>
-                  <span className="text-white font-medium">Native Safety Objectives</span>
+                  <dt className="text-ink-muted mb-1">Axis 1</dt>
+                  <dd className="text-ink-primary font-medium">Native safety objectives</dd>
                 </div>
                 <div>
-                  <span className="text-scientific-muted block">INVESTIGATION AXIS 2</span>
-                  <span className="text-white font-medium">In-Loop Inference Verification</span>
+                  <dt className="text-ink-muted mb-1">Axis 2</dt>
+                  <dd className="text-ink-primary font-medium">In-loop inference verification</dd>
                 </div>
                 <div>
-                  <span className="text-scientific-muted block">INVESTIGATION AXIS 3</span>
-                  <span className="text-white font-medium">Gaming-Resistant Architectures</span>
+                  <dt className="text-ink-muted mb-1">Axis 3</dt>
+                  <dd className="text-ink-primary font-medium">Gaming-resistant architectures</dd>
                 </div>
-              </div>
+              </dl>
             </div>
           </div>
         </div>
       </section>
 
       {/* RESEARCH DIRECTIONS */}
-      <section className="py-20 md:py-28 border-t border-border/80">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-16">
-            <div>
-              <Badge variant="blue" size="sm">
-                FRONTIER SAFETY AGENDA
-              </Badge>
-              <h2 className="text-3xl sm:text-4xl font-bold text-white tracking-tight mt-3 font-display">
-                Foundational Pillars of Safety-First Model Development
+      <section className="py-20 md:py-24 border-b border-border">
+        <div className="max-w-6xl mx-auto px-5 sm:px-8">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+            <div className="max-w-2xl">
+              <p className="text-xs font-mono text-ink-muted mb-2">Research agenda</p>
+              <h2 className="text-3xl sm:text-4xl font-semibold text-ink-primary font-display">
+                Foundational pillars of safety-first model development
               </h2>
-              <p className="text-base text-scientific-slate mt-2 max-w-2xl">
-                How Stellar ASION co-designs the entire intelligence stack—from curated data ingestion to inference search—around native safety.
+              <p className="text-sm sm:text-base text-ink-secondary mt-2 leading-relaxed">
+                Co-designing the intelligence stack—from curated data ingestion to inference search—around native safety.
               </p>
             </div>
 
             <Link
               to="/research"
-              className="inline-flex items-center gap-1.5 text-xs font-mono font-semibold text-accent-blue hover:text-sky-300"
+              className="inline-flex items-center gap-1.5 text-sm font-medium text-accent-blue hover:text-accent-blue-hover shrink-0"
             >
-              <span>Explore All Directions</span>
+              <span>All research directions</span>
               <ArrowRight className="w-4 h-4" />
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="pillars-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
             {researchDirections.map((direction, idx) => (
-              <ResearchCard key={direction.id} direction={direction} index={idx} />
+              <div key={direction.id} className="pillar-item">
+                <ResearchCard direction={direction} index={idx} />
+              </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* FOUNDING PROJECT SPOTLIGHT: ARM */}
-      <section className="py-20 md:py-28 border-t border-border/80 bg-background-deep/50">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-16">
-            <div>
-              <Badge variant="violet" size="sm">
-                FOUNDING ARCHITECTURAL ARTIFACT
-              </Badge>
-              <h2 className="text-3xl sm:text-4xl font-bold text-white tracking-tight mt-3 font-display">
-                Decomposing Qualitative Judgment at the Architecture Level
+      {/* FOUNDING PROJECT: ARM */}
+      <section className="py-20 md:py-24 bg-background-surface border-b border-border">
+        <div className="max-w-6xl mx-auto px-5 sm:px-8">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+            <div className="max-w-2xl">
+              <p className="text-xs font-mono text-ink-muted mb-2">Founding artifact</p>
+              <h2 className="text-3xl sm:text-4xl font-semibold text-ink-primary font-display">
+                Decomposing qualitative judgment at the architecture level
               </h2>
-              <p className="text-base text-scientific-slate mt-2 max-w-2xl">
-                Our research begins with the Associative Reward Model (ARM), demonstrating that replacing scalar reward bottlenecks with decomposed multi-dimensional vector heads prevents policies from exploiting stylistic loopholes (e.g., verbosity and flattery) while preserving factual ground truth.
+              <p className="text-sm sm:text-base text-ink-secondary mt-2 leading-relaxed">
+                The Associative Reward Model (ARM) replaces scalar reward bottlenecks with decomposed multi-dimensional vector heads to resist verbosity and flattery loopholes.
               </p>
             </div>
 
             <Link
               to="/projects#arm"
-              className="inline-flex items-center gap-1.5 text-xs font-mono font-semibold text-accent-blue hover:text-sky-300"
+              className="inline-flex items-center gap-1.5 text-sm font-medium text-accent-blue hover:text-accent-blue-hover shrink-0"
             >
-              <span>Project Specifications & Benchmarks</span>
+              <span>Specifications &amp; benchmarks</span>
               <ArrowRight className="w-4 h-4" />
             </Link>
           </div>
 
-          <div className="max-w-4xl mx-auto">
-            <ProjectCard project={foundingProject} />
-          </div>
+          <ProjectCard project={foundingProject} />
         </div>
       </section>
 
-      {/* RESEARCH OUTPUTS: PUBLICATIONS & OPEN MODEL SHOWCASE */}
-      <section className="py-20 md:py-28 border-t border-border/80">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="mb-14">
-            <Badge variant="violet" size="sm">
-              RESEARCH OUTPUTS
-            </Badge>
-            <h2 className="text-3xl sm:text-4xl font-bold text-white tracking-tight mt-3 font-display">
-              Publications in Preparation & Open Research
+      {/* RESEARCH OUTPUTS: PUBLICATIONS & MODEL */}
+      <section className="py-20 md:py-24 border-b border-border">
+        <div className="max-w-6xl mx-auto px-5 sm:px-8">
+          <div className="max-w-2xl mb-12">
+            <p className="text-xs font-mono text-ink-muted mb-2">Outputs</p>
+            <h2 className="text-3xl sm:text-4xl font-semibold text-ink-primary font-display">
+              Publications and open-weight models
             </h2>
-            <p className="text-base text-scientific-slate mt-2 max-w-2xl">
-              As an independent research initiative, Stellar ASION's publication portfolio is actively established, starting with the peer-reviewed AIAS 2026 workshop paper and the forthcoming ARM research manuscript.
+            <p className="text-sm sm:text-base text-ink-secondary mt-2 leading-relaxed">
+              Starting with the peer-reviewed AIAS 2026 workshop paper and the ARM research manuscript.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
-            {/* Founding Manuscript in Preparation */}
-            <div>
-              <div className="flex items-center justify-between mb-4">
-                <span className="text-xs font-mono uppercase tracking-wider text-accent-blue font-semibold">
-                  Founding Research Manuscript
+          <div className="outputs-grid grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
+            <div className="output-card">
+              <div className="flex items-center justify-between mb-3">
+                <span className="text-xs font-medium text-ink-muted">
+                  Peer-reviewed publication
                 </span>
                 <Link
                   to="/publications"
-                  className="text-xs font-mono text-scientific-slate hover:text-white flex items-center gap-1"
+                  className="text-xs font-medium text-accent-blue hover:text-accent-blue-hover"
                 >
-                  <span>Publications portfolio</span>
-                  <ChevronRight className="w-3.5 h-3.5" />
+                  All publications
                 </Link>
               </div>
               <PublicationCard publication={foundingPublication} />
             </div>
 
-            {/* Featured Model */}
-            <div>
-              <div className="flex items-center justify-between mb-4">
-                <span className="text-xs font-mono uppercase tracking-wider text-accent-violet font-semibold">
-                  Founding Open-Source Model
+            <div className="output-card">
+              <div className="flex items-center justify-between mb-3">
+                <span className="text-xs font-medium text-ink-muted">
+                  Open-weight model
                 </span>
                 <Link
                   to="/models"
-                  className="text-xs font-mono text-scientific-slate hover:text-white flex items-center gap-1"
+                  className="text-xs font-medium text-accent-blue hover:text-accent-blue-hover"
                 >
-                  <span>Model details</span>
-                  <ChevronRight className="w-3.5 h-3.5" />
+                  Model card &amp; dimensions
                 </Link>
               </div>
-              <div className="bg-background-surface/90 border border-border rounded-2xl p-6 md:p-8 backdrop-blur-md">
+
+              <div className="bg-background-surface border border-border rounded-lg p-6 md:p-7">
                 <div className="flex items-center justify-between gap-2 mb-3">
-                  <Badge variant="violet" size="sm">
-                    In Progress / Release Planned
+                  <Badge variant="blue" size="sm">
+                    Release planned
                   </Badge>
-                  <span className="text-xs font-mono text-scientific-muted">
-                    Backbone: {featuredModel.backbone}
+                  <span className="text-xs font-mono text-ink-muted">
+                    {featuredModel.backbone}
                   </span>
                 </div>
 
-                <h3 className="text-2xl font-bold text-white font-display mb-1">
+                <h3 className="text-2xl font-semibold text-ink-primary font-display mb-1">
                   {featuredModel.name}
                 </h3>
-                <p className="text-xs font-mono text-accent-cyan mb-4">
-                  {featuredModel.codename} • 6-Dimensional Preference Supervision
+                <p className="text-xs font-mono text-ink-muted mb-4">
+                  {featuredModel.codename} — 6-dimensional preference supervision
                 </p>
 
-                <p className="text-sm text-scientific-slate mb-6 leading-relaxed">
+                <p className="text-sm text-ink-secondary mb-6 leading-relaxed">
                   {featuredModel.overview}
                 </p>
 
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs font-mono mb-6">
-                  <div className="bg-background-deep p-2.5 rounded border border-border">
-                    <span className="text-scientific-muted block text-[10px]">REWARDBENCH 1</span>
-                    <span className="text-accent-blue font-bold text-sm">89.08%</span>
-                    <span className="text-[10px] text-scientific-muted block">Macro-Avg</span>
-                  </div>
-                  <div className="bg-background-deep p-2.5 rounded border border-border">
-                    <span className="text-scientific-muted block text-[10px]">REWARDBENCH 2</span>
-                    <span className="text-accent-cyan font-bold text-sm">74.20%</span>
-                    <span className="text-[10px] text-scientific-muted block">Macro-Avg</span>
-                  </div>
-                  <div className="bg-background-deep p-2.5 rounded border border-border">
-                    <span className="text-scientific-muted block text-[10px]">RM-BENCH</span>
-                    <span className="text-accent-violet font-bold text-sm">74.88%</span>
-                    <span className="text-[10px] text-scientific-muted block">Overall Avg</span>
-                  </div>
-                  <div className="bg-background-deep p-2.5 rounded border border-border">
-                    <span className="text-scientific-muted block text-[10px]">JUDGEBENCH</span>
-                    <span className="text-emerald-400 font-bold text-sm">62.50%</span>
-                    <span className="text-[10px] text-scientific-muted block">Micro-Avg</span>
-                  </div>
+                <div
+                  data-lenis-prevent
+                  className="overflow-x-auto border border-border rounded-md mb-6"
+                >
+                  <table className="w-full text-left text-xs">
+                    <thead className="bg-background text-ink-muted border-b border-border">
+                      <tr>
+                        <th className="py-2 px-3 font-medium">Benchmark</th>
+                        <th className="py-2 px-3 font-medium">Metric</th>
+                        <th className="py-2 px-3 font-medium text-right">Score</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-border font-mono">
+                      <tr>
+                        <td className="py-2 px-3 text-ink-primary font-sans">RewardBench 1</td>
+                        <td className="py-2 px-3 text-ink-muted font-sans">Macro-Avg</td>
+                        <td className="py-2 px-3 text-right font-semibold text-ink-primary">89.08%</td>
+                      </tr>
+                      <tr>
+                        <td className="py-2 px-3 text-ink-primary font-sans">RewardBench 2</td>
+                        <td className="py-2 px-3 text-ink-muted font-sans">Macro-Avg</td>
+                        <td className="py-2 px-3 text-right font-semibold text-ink-primary">74.20%</td>
+                      </tr>
+                      <tr>
+                        <td className="py-2 px-3 text-ink-primary font-sans">RM-Bench</td>
+                        <td className="py-2 px-3 text-ink-muted font-sans">Overall Avg</td>
+                        <td className="py-2 px-3 text-right font-semibold text-ink-primary">74.88%</td>
+                      </tr>
+                      <tr>
+                        <td className="py-2 px-3 text-ink-primary font-sans">JudgeBench</td>
+                        <td className="py-2 px-3 text-ink-muted font-sans">Micro-Avg</td>
+                        <td className="py-2 px-3 text-right font-semibold text-ink-primary">62.50%</td>
+                      </tr>
+                    </tbody>
+                  </table>
                 </div>
 
                 <div className="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-border">
                   <Link
                     to="/models"
-                    className="text-xs font-mono font-semibold text-accent-blue hover:text-sky-300"
+                    className="text-xs font-medium text-accent-blue hover:text-accent-blue-hover"
                   >
-                    View 6 Supervision Dimensions →
+                    View 6 supervision dimensions
                   </Link>
                   <a
                     href={featuredModel.access.huggingFaceUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="px-4 py-2 rounded-lg text-xs font-mono font-bold bg-accent-blue text-background-deep hover:bg-sky-300 transition-colors"
+                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-md text-xs font-medium bg-indigo-500 text-white hover:bg-indigo-400 transition-colors"
                   >
-                    🤗 View Model on Hugging Face
+                    <span>Hugging Face</span>
+                    <ExternalLink className="w-3.5 h-3.5" />
                   </a>
                 </div>
               </div>
@@ -326,34 +445,34 @@ export const Home: React.FC = () => {
         </div>
       </section>
 
-      {/* FINAL COLLABORATION CTA */}
-      <section className="py-20 md:py-28 border-t border-border/80 bg-gradient-to-b from-background-deep to-background relative overflow-hidden">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
-          <Badge variant="blue" size="md">
-            RESEARCH COLLABORATION
-          </Badge>
-          <h2 className="text-3xl sm:text-5xl font-bold text-white tracking-tight mt-4 mb-6 font-display">
-            Engage with Stellar ASION Research
-          </h2>
-          <p className="text-base sm:text-lg text-scientific-slate max-w-2xl mx-auto mb-10 leading-relaxed">
-            We welcome scientific discussion, independent empirical evaluation, and collaboration with researchers investigating reward modeling, alignment, and evaluator reliability.
-          </p>
+      {/* COLLABORATION CTA */}
+      <section className="py-20 md:py-24 bg-background-surface">
+        <div className="max-w-6xl mx-auto px-5 sm:px-8">
+          <div className="max-w-2xl">
+            <p className="text-xs font-mono text-ink-muted mb-2">Collaboration</p>
+            <h2 className="text-3xl sm:text-4xl font-semibold text-ink-primary font-display mb-4">
+              Engage with Stellar Alignment research
+            </h2>
+            <p className="text-base text-ink-secondary mb-8 leading-relaxed">
+              We welcome scientific discussion, independent empirical evaluation, and collaboration with researchers investigating reward modeling, alignment, and evaluator reliability.
+            </p>
 
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-            <Link
-              to="/contact"
-              className="w-full sm:w-auto px-8 py-3.5 rounded-xl font-mono text-sm font-bold bg-accent-blue text-background-deep hover:bg-sky-300 transition-colors shadow-lg shadow-accent-blue/20"
-            >
-              Contact Laboratory
-            </Link>
-            <a
-              href={siteConfig.githubUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="w-full sm:w-auto px-8 py-3.5 rounded-xl font-mono text-sm font-semibold bg-background-elevated hover:bg-slate-800 text-white border border-border hover:border-slate-600 transition-colors"
-            >
-              Explore GitHub Repository
-            </a>
+            <div className="flex flex-wrap items-center gap-4">
+              <Link
+                to="/contact"
+                className="px-5 py-2.5 rounded-md text-sm font-medium bg-indigo-500 text-white hover:bg-indigo-400 transition-colors"
+              >
+                Contact laboratory
+              </Link>
+              <a
+                href={siteConfig.githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="px-5 py-2.5 rounded-md text-sm font-medium bg-background text-ink-primary border border-border hover:border-border-strong transition-colors"
+              >
+                GitHub repository
+              </a>
+            </div>
           </div>
         </div>
       </section>

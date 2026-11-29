@@ -44,28 +44,29 @@ export const Modal: React.FC<ModalProps> = ({
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 overflow-y-auto">
       <div
-        className="fixed inset-0 bg-background-deep/80 backdrop-blur-sm transition-opacity"
+        className="fixed inset-0 bg-ink-primary/40 backdrop-blur-xs transition-opacity"
         onClick={onClose}
         aria-hidden="true"
       />
       <div
-        className={`relative w-full ${maxWidthClasses[maxWidth]} bg-background-surface border border-border rounded-2xl shadow-2xl overflow-hidden z-10 my-8`}
+        className={`relative w-full ${maxWidthClasses[maxWidth]} bg-background-surface border border-border rounded-lg shadow-xl overflow-hidden z-10 my-8`}
         role="dialog"
         aria-modal="true"
       >
-        <div className="flex items-center justify-between px-6 py-4 border-b border-border bg-background-card/50">
-          <h3 className="text-lg font-semibold text-white font-display">{title}</h3>
+        <div className="flex items-center justify-between px-6 py-4 border-b border-border bg-background">
+          <h3 className="text-lg font-semibold text-ink-primary font-display">{title}</h3>
           <button
             onClick={onClose}
-            className="text-scientific-slate hover:text-white p-1 rounded-lg hover:bg-slate-800 transition-colors"
+            className="text-ink-muted hover:text-ink-primary p-1 rounded-md hover:bg-background-deep transition-colors"
             aria-label="Close modal"
           >
             <X className="w-5 h-5" />
           </button>
         </div>
-        <div className="p-6 max-h-[80vh] overflow-y-auto">{children}</div>
+        <div data-lenis-prevent className="p-6 max-h-[80vh] overflow-y-auto">
+          {children}
+        </div>
       </div>
     </div>
   );
 };
-

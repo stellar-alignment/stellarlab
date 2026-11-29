@@ -1,34 +1,16 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useRef } from 'react';
 
-interface Node {
-  x: number;
-  y: number;
-  vx: number;
-  vy: number;
-  radius: number;
-  color: string;
-  glowColor: string;
-  label?: string;
-  isHub?: boolean;
-}
-
+/**
+ * Subtle React Bits-inspired Threads + DotGrid ambient canvas.
+ * Restrained light-mode academic aesthetic with gentle harmonic motion.
+ */
 export const HeroConstellation: React.FC = () => {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
-  const containerRef = useRef<HTMLDivElement | null>(null);
-  const mouseRef = useRef<{ x: number; y: number; active: boolean }>({
-    x: -1000,
-    y: -1000,
+  const pointerRef = useRef<{ x: number; y: number; active: boolean }>({
+    x: 0,
+    y: 0,
     active: false,
   });
-  const [isLowMotion, setIsLowMotion] = useState(false);
-
-  useEffect(() => {
-    const mediaQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
-    setIsLowMotion(mediaQuery.matches);
-    const handleChange = (e: MediaQueryListEvent) => setIsLowMotion(e.matches);
-    mediaQuery.addEventListener('change', handleChange);
-    return () => mediaQuery.removeEventListener('change', handleChange);
-  }, []);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -36,206 +18,110 @@ export const HeroConstellation: React.FC = () => {
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
-    let animationFrameId: number;
-    let width = (canvas.width = canvas.parentElement?.clientWidth || window.innerWidth);
-    let height = (canvas.height = canvas.parentElement?.clientHeight || window.innerHeight);
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let animationFrameId = 0;
+    let width = 0;
+    let height = 0;
+    let time = 0;
 
-    const handleResize = () => {
-      if (!canvas) return;
-      width = canvas.width = canvas.parentElement?.clientWidth || window.innerWidth;
-      height = canvas.height = canvas.parentElement?.clientHeight || window.innerHeight;
-      initNodes();
+    const resize = () => {
+      const parent = canvas.parentElement;
+      width = canvas.width = parent?.clientWidth || window.innerWidth;
+      height = canvas.height = parent?.clientHeight || 640;
     };
 
-    window.addEventListener('resize', handleResize);
-
-    const keyLabels = [
-      'Evaluator',
-      'Policy',
-      'Reward Margin',
-      'Best-of-N',
-      'Ground Truth',
-      'Alignment',
-      'PRM',
-      'Correctness',
-    ];
-
-    let nodes: Node[] = [];
-
-    const initNodes = () => {
-      nodes = [];
-      const nodeCount = Math.floor((width * height) / 14000);
-      const safeCount = Math.min(Math.max(nodeCount, 28), 65);
-
-      for (let i = 0; i < safeCount; i++) {
-        const isHub = i < keyLabels.length;
-        const radius = isHub ? Math.random() * 2 + 3.5 : Math.random() * 1.5 + 1.2;
-        const color = isHub
-          ? i % 2 === 0
-            ? '#38bdf8'
-            : '#22d3ee'
-          : i % 3 === 0
-          ? '#818cf8'
-          : '#64748b';
-        const glowColor = isHub ? '#38bdf888' : '#38bdf822';
-
-        nodes.push({
-          x: Math.random() * width,
-          y: Math.random() * height,
-          vx: (Math.random() - 0.5) * (isLowMotion ? 0.08 : 0.4),
-          vy: (Math.random() - 0.5) * (isLowMotion ? 0.08 : 0.4),
-          radius,
-          color,
-          glowColor,
-          label: isHub ? keyLabels[i] : undefined,
-          isHub,
-        });
-      }
+    const handlePointerMove = (e: MouseEvent) => {
+      const rect = canvas.getBoundingClientRect();
+      pointerRef.current = {
+        x: e.clientX - rect.left,
+        y: e.clientY - rect.top,
+        active: true,
+      };
     };
 
-    initNodes();
+    const handlePointerLeave = () => {
+      pointerRef.current.active = false;
+    };
 
-    const maxDist = Math.min(width, height) * 0.22;
-
-    const render = () => {
+    const draw = () => {
       ctx.clearRect(0, 0, width, height);
 
-      // Subtle atmospheric glow
-      const grad = ctx.createRadialGradient(
-        width * 0.5,
-        height * 0.4,
-        50,
-        width * 0.5,
-        height * 0.4,
-        width * 0.7
-      );
-      grad.addColorStop(0, 'rgba(14, 165, 233, 0.04)');
-      grad.addColorStop(0.5, 'rgba(99, 102, 241, 0.02)');
-      grad.addColorStop(1, 'rgba(6, 9, 19, 0)');
-      ctx.fillStyle = grad;
-      ctx.fillRect(0, 0, width, height);
+      // 1. Subtle dot grid
+      const spacing = 30;
+      const cols = Math.ceil(width / spacing);
+      const rows = Math.ceil(height / spacing);
 
-      // Draw edges
-      for (let i = 0; i < nodes.length; i++) {
-        for (let j = i + 1; j < nodes.length; j++) {
-          const dx = nodes[i].x - nodes[j].x;
-          const dy = nodes[i].y - nodes[j].y;
-          const dist = Math.sqrt(dx * dx + dy * dy);
+      for (let i = 0; i <= cols; i++) {
+        for (let j = 0; j <= rows; j++) {
+          const x = i * spacing;
+          const y = j * spacing;
+          const dx = (x - width * 0.5) / (width * 0.5);
+          const dy = (y - height * 0.5) / (height * 0.5);
+          const fade = Math.max(0, 1 - Math.sqrt(dx * dx + dy * dy) * 0.85);
+          const alpha = Math.max(0.03, 0.11 * fade);
 
-          if (dist < maxDist) {
-            const alpha = (1 - dist / maxDist) * 0.28;
-            ctx.beginPath();
-            ctx.moveTo(nodes[i].x, nodes[i].y);
-            ctx.lineTo(nodes[j].x, nodes[j].y);
-
-            if (nodes[i].isHub && nodes[j].isHub) {
-              ctx.strokeStyle = `rgba(56, 189, 248, ${alpha * 1.5})`;
-              ctx.lineWidth = 1.2;
-            } else {
-              ctx.strokeStyle = `rgba(148, 163, 184, ${alpha})`;
-              ctx.lineWidth = 0.6;
-            }
-            ctx.stroke();
-          }
-        }
-      }
-
-      // Draw connections to mouse cursor if within range
-      if (mouseRef.current.active) {
-        const mouseDist = 180;
-        for (let i = 0; i < nodes.length; i++) {
-          const dx = nodes[i].x - mouseRef.current.x;
-          const dy = nodes[i].y - mouseRef.current.y;
-          const dist = Math.sqrt(dx * dx + dy * dy);
-          if (dist < mouseDist) {
-            const alpha = (1 - dist / mouseDist) * 0.5;
-            ctx.beginPath();
-            ctx.moveTo(nodes[i].x, nodes[i].y);
-            ctx.lineTo(mouseRef.current.x, mouseRef.current.y);
-            ctx.strokeStyle = `rgba(34, 211, 238, ${alpha})`;
-            ctx.lineWidth = 1;
-            ctx.stroke();
-
-            // Repel slightly
-            if (!isLowMotion) {
-              nodes[i].x += (dx / dist) * 0.8;
-              nodes[i].y += (dy / dist) * 0.8;
-            }
-          }
-        }
-      }
-
-      // Update and draw nodes
-      for (let i = 0; i < nodes.length; i++) {
-        const n = nodes[i];
-
-        if (!isLowMotion) {
-          n.x += n.vx;
-          n.y += n.vy;
-
-          if (n.x < 0 || n.x > width) n.vx *= -1;
-          if (n.y < 0 || n.y > height) n.vy *= -1;
-        }
-
-        // Draw node glow
-        if (n.isHub) {
+          ctx.fillStyle = `rgba(129, 140, 248, ${(alpha * 1.4).toFixed(3)})`;
           ctx.beginPath();
-          ctx.arc(n.x, n.y, n.radius * 2.8, 0, Math.PI * 2);
-          ctx.fillStyle = n.glowColor;
+          ctx.arc(x, y, 1.1, 0, Math.PI * 2);
           ctx.fill();
         }
-
-        // Draw core node
-        ctx.beginPath();
-        ctx.arc(n.x, n.y, n.radius, 0, Math.PI * 2);
-        ctx.fillStyle = n.color;
-        ctx.fill();
-
-        // Draw label if hub
-        if (n.label && width > 640) {
-          ctx.font = '10px "JetBrains Mono", monospace';
-          ctx.fillStyle = 'rgba(203, 213, 225, 0.65)';
-          ctx.fillText(n.label, n.x + n.radius + 6, n.y + 3);
-        }
       }
 
-      animationFrameId = requestAnimationFrame(render);
+      // 2. Subtle harmonic threads (alignment trajectories)
+      const threadCount = 5;
+      for (let t = 0; t < threadCount; t++) {
+        const baseY = height * (0.28 + t * 0.13);
+        ctx.beginPath();
+        ctx.strokeStyle =
+          t % 2 === 0
+            ? 'rgba(129, 140, 248, 0.14)'
+            : 'rgba(45, 212, 191, 0.10)';
+        ctx.lineWidth = 1.25;
+
+        for (let x = 0; x <= width; x += 18) {
+          const normX = x / Math.max(width, 1);
+          const wave1 = Math.sin(normX * 4.5 + time * 0.9 + t * 0.8) * 18;
+          const wave2 = Math.cos(normX * 2.2 - time * 0.6 + t * 1.4) * 10;
+
+          let pointerPull = 0;
+          if (pointerRef.current.active && !prefersReducedMotion) {
+            const dist = Math.hypot(x - pointerRef.current.x, baseY - pointerRef.current.y);
+            if (dist < 180) {
+              pointerPull = ((180 - dist) / 180) * ((pointerRef.current.y - baseY) * 0.18);
+            }
+          }
+
+          const y = baseY + wave1 + wave2 + pointerPull;
+          if (x === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+      }
+
+      if (!prefersReducedMotion) {
+        time += 0.014;
+        animationFrameId = requestAnimationFrame(draw);
+      }
     };
 
-    render();
+    resize();
+    draw();
+    window.addEventListener('resize', resize);
+    window.addEventListener('mousemove', handlePointerMove, { passive: true });
+    window.addEventListener('mouseleave', handlePointerLeave);
 
     return () => {
-      cancelAnimationFrame(animationFrameId);
-      window.removeEventListener('resize', handleResize);
+      window.removeEventListener('resize', resize);
+      window.removeEventListener('mousemove', handlePointerMove);
+      window.removeEventListener('mouseleave', handlePointerLeave);
+      if (animationFrameId) cancelAnimationFrame(animationFrameId);
     };
-  }, [isLowMotion]);
-
-  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (!containerRef.current) return;
-    const rect = containerRef.current.getBoundingClientRect();
-    mouseRef.current = {
-      x: e.clientX - rect.left,
-      y: e.clientY - rect.top,
-      active: true,
-    };
-  };
-
-  const handleMouseLeave = () => {
-    mouseRef.current.active = false;
-  };
+  }, []);
 
   return (
-    <div
-      ref={containerRef}
-      onMouseMove={handleMouseMove}
-      onMouseLeave={handleMouseLeave}
-      className="absolute inset-0 pointer-events-auto overflow-hidden opacity-80"
-      aria-hidden="true"
-    >
+    <div className="absolute inset-0 pointer-events-none overflow-hidden" aria-hidden="true">
       <canvas ref={canvasRef} className="w-full h-full block" />
-      <div className="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent pointer-events-none" />
-      <div className="absolute inset-0 bg-gradient-to-r from-background/60 via-transparent to-background/60 pointer-events-none" />
+      <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-background" />
     </div>
   );
 };
-

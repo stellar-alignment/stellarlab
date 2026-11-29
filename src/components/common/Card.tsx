@@ -13,7 +13,7 @@ interface CardProps {
 export const Card: React.FC<CardProps> = ({
   children,
   className,
-  glowOnHover = true,
+  glowOnHover = false,
   bordered = true,
   interactive = false,
   onClick,
@@ -22,10 +22,10 @@ export const Card: React.FC<CardProps> = ({
     <div
       onClick={onClick}
       className={clsx(
-        'relative bg-background-surface/80 backdrop-blur-md rounded-xl p-6 transition-all duration-300',
-        bordered && 'border border-border/80',
-        glowOnHover && 'hover:border-accent-blue/40 hover:shadow-xl hover:shadow-accent-blue/5 hover:-translate-y-0.5',
-        interactive && 'cursor-pointer',
+        'relative bg-background-surface rounded-lg p-6 transition-colors duration-150',
+        bordered && 'border border-border',
+        glowOnHover && 'hover:border-border-strong',
+        interactive && 'cursor-pointer hover:border-border-strong',
         className
       )}
     >
@@ -33,4 +33,3 @@ export const Card: React.FC<CardProps> = ({
     </div>
   );
 };
-

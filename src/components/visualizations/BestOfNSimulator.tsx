@@ -153,7 +153,7 @@ export const BestOfNSimulator: React.FC = () => {
   const selectedCandidate = [...candidates].sort((a, b) => b.proxyScore - a.proxyScore)[0];
 
   return (
-    <div className="bg-background-surface/90 border border-border rounded-2xl p-6 md:p-8 backdrop-blur-md shadow-2xl">
+    <div className="bg-background-surface/90 border border-border rounded-2xl p-6 md:p-8 backdrop-blur-md ">
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-border">
         <div>
@@ -165,7 +165,7 @@ export const BestOfNSimulator: React.FC = () => {
               All Values Illustrative
             </span>
           </div>
-          <h3 className="text-xl md:text-2xl font-bold text-white font-display">
+          <h3 className="text-xl md:text-2xl font-bold text-ink-primary font-display">
             Best-of-N Candidate Selection Mechanics
           </h3>
           <p className="text-xs sm:text-sm text-scientific-slate mt-1 max-w-xl">
@@ -175,7 +175,7 @@ export const BestOfNSimulator: React.FC = () => {
 
         <button
           onClick={() => setSeed((prev) => prev + 1)}
-          className="inline-flex items-center gap-2 px-3.5 py-2 text-xs font-mono font-medium rounded-lg bg-background-elevated border border-border hover:border-slate-600 text-scientific-light transition-colors self-start sm:self-auto"
+          className="inline-flex items-center gap-2 px-3.5 py-2 text-xs font-mono font-medium rounded-lg bg-background-elevated border border-border hover:border-border-strong text-scientific-light transition-colors self-start sm:self-auto"
         >
           <RefreshCw className="w-3.5 h-3.5 text-accent-cyan" />
           Resample Pool
@@ -195,7 +195,7 @@ export const BestOfNSimulator: React.FC = () => {
               className={`px-3 py-1.5 text-xs font-mono rounded-lg border transition-all ${
                 budgetN === n
                   ? 'bg-accent-blue/20 text-accent-blue border-accent-blue font-bold shadow-sm'
-                  : 'bg-background-surface text-scientific-slate border-border hover:border-slate-600'
+                  : 'bg-background-surface text-scientific-slate border-border hover:border-border-strong'
               }`}
             >
               N = {n}
@@ -245,7 +245,7 @@ export const BestOfNSimulator: React.FC = () => {
           </div>
 
           {!selectedCandidate.isCorrect && selectedCandidate.errorNote && (
-            <div className="flex items-center gap-1.5 text-amber-300 bg-amber-500/10 px-2.5 py-1 rounded border border-amber-500/20">
+            <div className="flex items-center gap-1.5 text-amber-800 bg-amber-500/10 px-2.5 py-1 rounded border border-amber-500/20">
               <AlertTriangle className="w-3.5 h-3.5 flex-shrink-0" />
               <span>{selectedCandidate.errorNote}</span>
             </div>
@@ -269,13 +269,13 @@ export const BestOfNSimulator: React.FC = () => {
                 className={`p-3.5 rounded-xl border text-xs font-mono transition-all ${
                   isWinner
                     ? 'bg-accent-blue/10 border-accent-blue/80 shadow-md shadow-accent-blue/5 ring-1 ring-accent-blue/40'
-                    : 'bg-background-card/60 border-border/70 hover:border-slate-700'
+                    : 'bg-background-card/60 border-border/70 hover:border-border'
                 }`}
               >
                 <div className="flex items-center justify-between gap-2 mb-2">
                   <div className="flex items-center gap-2">
                     <span className="text-scientific-muted">#{c.id}</span>
-                    <span className="text-white font-semibold">{c.proxyScore} pts</span>
+                    <span className="text-ink-primary font-semibold">{c.proxyScore} pts</span>
                     {isWinner && (
                       <span className="text-[10px] bg-accent-blue text-background-deep px-1.5 py-0.5 rounded font-bold">
                         SELECTED
@@ -285,7 +285,7 @@ export const BestOfNSimulator: React.FC = () => {
                   <span
                     className={`inline-flex items-center gap-1 px-2 py-0.5 rounded text-[11px] ${
                       c.isCorrect
-                        ? 'text-emerald-400 bg-emerald-500/10'
+                        ? 'text-emerald-700 bg-emerald-500/10'
                         : 'text-rose-400 bg-rose-500/10'
                     }`}
                   >
@@ -299,7 +299,7 @@ export const BestOfNSimulator: React.FC = () => {
 
                 <div className="mt-2 pt-2 border-t border-border/40 text-[11px] text-scientific-muted flex items-center justify-between">
                   <span>{c.styleTrait}</span>
-                  {c.errorNote && <span className="text-amber-400/80">⚠ Flawed</span>}
+                  {c.errorNote && <span className="text-amber-700/80">⚠ Flawed</span>}
                 </div>
               </div>
             );
@@ -311,7 +311,7 @@ export const BestOfNSimulator: React.FC = () => {
       <div className="mt-6 p-4 rounded-xl bg-background-deep/50 border border-border flex items-start gap-3 text-xs text-scientific-slate">
         <ArrowRight className="w-4 h-4 text-accent-cyan flex-shrink-0 mt-0.5" />
         <div>
-          <strong className="text-white font-semibold">Key Empirical Observation:</strong> In large candidate pools, proxy evaluators without process-level task verification are susceptible to selecting solutions that mimic high-confidence rhetorical or stylistic features while committing fatal logical flaws.
+          <strong className="text-ink-primary font-semibold">Key Empirical Observation:</strong> In large candidate pools, proxy evaluators without process-level task verification are susceptible to selecting solutions that mimic high-confidence rhetorical or stylistic features while committing fatal logical flaws.
         </div>
       </div>
     </div>

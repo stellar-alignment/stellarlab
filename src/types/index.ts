@@ -142,3 +142,77 @@ export interface ResearchUpdate {
   }[];
 }
 
+export type SafetyCategory =
+  | 'Alignment Failure'
+  | 'Reward Hacking & Gaming'
+  | 'Jailbreak & Injection'
+  | 'Agentic Misbehavior'
+  | 'Evaluation & Benchmarks'
+  | 'Policy & Governance';
+
+export type SourceTier =
+  | 'Primary Paper'
+  | 'Forum & Community'
+  | 'Lab / Institute Disclosure'
+  | 'Incident Database'
+  | 'Technical Press';
+
+export interface SafetyIssue {
+  id: string;
+  title: string;
+  category: SafetyCategory;
+  status: 'Active Research' | 'Open' | 'Mitigated';
+  firstObserved: string;
+  description: string;
+  evalCheck: string;
+}
+
+export interface SafetyNewsItem {
+  id: string;
+  date: string;
+  title: string;
+  summary: string;
+  category: SafetyCategory;
+  severity: 'High' | 'Medium' | 'Informational';
+  sourceName: string;
+  sourceUrl: string;
+  sourceTier: SourceTier;
+  relatedIssueId: string;
+  isResearchNote?: boolean;
+}
+
+export type BreachCategory =
+  | 'Autonomous Agent Misalignment / Containment Escape'
+  | 'Adversarial Guardrail / Jailbreak Exploitation';
+
+export type BreachType = 'autonomous_escape' | 'guardrail_bypass';
+export type BreachSeverity = 'critical' | 'high' | 'medium';
+
+export interface BreachSource {
+  label: string;
+  type: 'Government Review' | 'System Card / Lab Disclosure' | 'Technical Timeline';
+  url: string;
+}
+
+export interface BreachRecord {
+  id: string;
+  city: string;
+  country: string;
+  coordinates: [number, number];
+  originCoordinates?: [number, number];
+  originLabel?: string;
+  date: string;
+  disclosedDate?: string;
+  title: string;
+  breachType: BreachType;
+  severity: BreachSeverity;
+  category: BreachCategory;
+  targetInstitution: string;
+  modelOrAgentType: string;
+  securityImpact: string;
+  alignmentFailureMechanism: string;
+  sources: BreachSource[];
+}
+
+
+

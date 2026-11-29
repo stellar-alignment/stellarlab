@@ -30,7 +30,7 @@ export const publications: Publication[] = [
     category: 'in_progress',
     categoryLabel: 'Working Manuscript',
     status: 'Manuscript in Preparation (Targeting Academic Submission)',
-    venue: 'Stellar ASION Technical Report',
+    venue: 'Stellar Alignment Technical Report',
     year: 2026,
     abstract:
       'Scalar reward models collapse diverse evaluative criteria into an uninterpretable single value, frequently failing under optimization pressure due to length bias, stylistic deception, and specification gaming. We introduce the Associative Reward Model (ARM), an architecture built on Qwen3-8B that decomposes evaluation across six explicit supervision dimensions (instruction adherence, relevance, completeness, reasoning validity, task correctness, and communication quality) combined with pairwise preference loss and consistency regularization.',

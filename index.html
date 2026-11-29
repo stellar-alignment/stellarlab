@@ -2,50 +2,92 @@
 <html lang="en" class="dark">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/png" href="./favicon.png" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    
+    <link rel="canonical" href="https://stellar-alignment.github.io/" />
+
     <!-- Primary Meta Tags -->
-    <title>Stellar ASION | AI Safety & Alignment Research</title>
-    <meta name="title" content="Stellar ASION | AI Safety & Alignment Research" />
+    <title>Stellar Alignment | AI Safety &amp; Alignment Research</title>
+    <meta name="title" content="Stellar Alignment | AI Safety &amp; Alignment Research" />
     <meta
       name="description"
-      content="Stellar ASION is an independent research initiative investigating AI safety, reward modeling, evaluator reliability, reward hacking, and alignment."
+      content="Stellar Alignment is an independent research initiative investigating AI safety, reward modeling, evaluator reliability, reward hacking, and alignment."
     />
-    <meta name="keywords" content="AI safety, alignment, reward modeling, evaluator reliability, Associative Reward Model, ARM, reward hacking, empirical AI research, Stellar ASION" />
-    <meta name="author" content="Stellar ASION" />
-    <meta name="theme-color" content="#060913" />
+    <meta
+      name="keywords"
+      content="AI safety, alignment, reward modeling, evaluator reliability, Associative Reward Model, ARM, reward hacking, empirical AI research, Stellar Alignment"
+    />
+    <meta name="author" content="Stellar Alignment" />
+    <meta name="theme-color" content="#07090F" />
 
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://pradeep-016.github.io/stellar-sar-lab/" />
-    <meta property="og:title" content="Stellar ASION | AI Safety & Alignment Research" />
+    <meta property="og:url" content="https://stellar-alignment.github.io/" />
+    <meta property="og:title" content="Stellar Alignment | AI Safety &amp; Alignment Research" />
     <meta
       property="og:description"
-      content="Stellar ASION is an independent research initiative investigating AI safety, reward modeling, evaluator reliability, reward hacking, and alignment."
+      content="Stellar Alignment is an independent research initiative investigating AI safety, reward modeling, evaluator reliability, reward hacking, and alignment."
     />
-    <meta property="og:image" content="https://pradeep-016.github.io/stellar-sar-lab/og-image.png" />
+    <meta property="og:image" content="https://stellar-alignment.github.io/og-image.png" />
 
     <!-- Twitter -->
     <meta property="twitter:card" content="summary_large_image" />
-    <meta property="twitter:url" content="https://pradeep-016.github.io/stellar-sar-lab/" />
-    <meta property="twitter:title" content="Stellar ASION | AI Safety & Alignment Research" />
+    <meta property="twitter:url" content="https://stellar-alignment.github.io/" />
+    <meta property="twitter:title" content="Stellar Alignment | AI Safety &amp; Alignment Research" />
     <meta
       property="twitter:description"
-      content="Stellar ASION is an independent research initiative investigating AI safety, reward modeling, evaluator reliability, reward hacking, and alignment."
+      content="Stellar Alignment is an independent research initiative investigating AI safety, reward modeling, evaluator reliability, reward hacking, and alignment."
     />
-    <meta property="twitter:image" content="https://pradeep-016.github.io/stellar-sar-lab/og-image.png" />
+    <meta property="twitter:image" content="https://stellar-alignment.github.io/og-image.png" />
 
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400&display=swap"
       rel="stylesheet"
     />
   </head>
-  <body class="bg-background text-scientific-light antialiased selection:bg-accent-blue/30 selection:text-white">
+  <body class="bg-background text-ink-primary antialiased selection:bg-accent-blue/15 selection:text-ink-primary">
     <div id="root"></div>
+    <noscript>
+      <main style="max-width: 780px; margin: 48px auto; padding: 0 24px; font-family: Georgia, serif; color: #0B1220; line-height: 1.65;">
+        <h1>Stellar Alignment — Independent AI Safety &amp; Alignment Research</h1>
+        <p>
+          Stellar Alignment is an independent AI safety and alignment research initiative investigating how learned objectives, reward models, and automated evaluators behave under optimization pressure.
+        </p>
+        <p>
+          <strong>Central Research Question:</strong> Can frontier AI systems be developed with safety, alignment, and verifiability engineered natively into their foundation from inception, rather than bolted on post-hoc through superficial fine-tuning?
+        </p>
+
+        <h2>Founding Architecture: Associative Reward Model (ARM-Qwen3-8B)</h2>
+        <p>
+          Scalar reward models collapse diverse evaluative criteria into an uninterpretable single value, frequently failing under optimization pressure due to length bias, stylistic deception, and specification gaming. Built on Qwen3-8B using 4-bit NormalFloat (NF4) QLoRA on dual NVIDIA T4 GPUs over 7,500 curated preference pairs, ARM decomposes evaluation across six explicit supervision dimensions: instruction adherence, relevance, completeness, reasoning validity, task correctness, and communication quality.
+        </p>
+        <ul>
+          <li>AllenAI RewardBench 1 (Macro-Avg): 89.08%</li>
+          <li>AllenAI RewardBench 2 (Macro-Avg): 74.20%</li>
+          <li>RM-Bench (Overall Matrix Avg): 74.88%</li>
+          <li>JudgeBench (Micro-Avg): 62.50%</li>
+        </ul>
+
+        <h2>Publications</h2>
+        <p>
+          <strong>Evaluator Reliability Under Test-Time Scaling</strong> — Accepted workshop paper at AIAS 2026 Workshop on Lifelong Agents (held in conjunction with LLA 2026). Analyzes evaluator error propagation across extended test-time search trajectories (N=1 to 256) and Goodhart divergence from ground-truth task fidelity.
+        </p>
+        <p>
+          <strong>Associative Reward Model (ARM): Multi-Dimensional Preference Supervision in Language Models</strong> — Working manuscript in preparation.
+        </p>
+
+        <h2>Links</h2>
+        <ul>
+          <li><a href="https://github.com/pradeep-016/stellar-sar-lab">GitHub Repository</a></li>
+          <li><a href="https://huggingface.co/Stellar-lab/Stellar-Qwen3-8B-ARM">ARM Model on Hugging Face</a></li>
+          <li><a href="https://huggingface.co/Stellar-lab">Stellar ASION on Hugging Face</a></li>
+          <li>Contact: <a href="mailto:pradeep.ai.research@zohomail.in">pradeep.ai.research@zohomail.in</a></li>
+        </ul>
+      </main>
+    </noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

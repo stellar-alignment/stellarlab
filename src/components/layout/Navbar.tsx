@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { siteConfig } from '../../config/site';
-import { Menu, X, ExternalLink, Github, Sparkles } from 'lucide-react';
+import { Menu, X } from 'lucide-react';
 
 export const Navbar: React.FC = () => {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -10,13 +10,12 @@ export const Navbar: React.FC = () => {
 
   useEffect(() => {
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 20);
+      setIsScrolled(window.scrollY > 12);
     };
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  // Close mobile menu when changing route
   useEffect(() => {
     setMobileMenuOpen(false);
   }, [location.pathname]);
@@ -29,153 +28,119 @@ export const Navbar: React.FC = () => {
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${isScrolled
-        ? 'bg-background-deep/90 backdrop-blur-md border-b border-border/80 shadow-lg shadow-black/30 py-3'
-        : 'bg-transparent border-b border-border/30 py-4 md:py-5'
-        }`}
+      className={`fixed top-0 left-0 right-0 z-50 transition-colors duration-200 ${
+        isScrolled
+          ? 'bg-background-surface/95 backdrop-blur-md border-b border-border'
+          : 'bg-background/85 backdrop-blur-sm border-b border-border/60'
+      }`}
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between">
-          {/* Logo Brand */}
+      <div className="max-w-6xl mx-auto px-5 sm:px-8">
+        <div className="flex items-center justify-between h-16">
+          {/* Brand */}
           <Link
             to="/"
-            className="flex items-center gap-3 group focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-blue/50 rounded-lg p-1"
+            className="flex items-center gap-3 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-blue rounded-md py-1"
           >
-            <div className="relative w-9 h-9 sm:w-10 sm:h-10 flex-shrink-0">
-              <img
-                src={`${import.meta.env.BASE_URL}logo.png`}
-                alt="Stellar ASION Logo"
-                className="w-full h-full object-contain filter drop-shadow-[0_0_8px_rgba(56,189,248,0.4)] group-hover:scale-105 transition-transform duration-300"
-              />
-            </div>
-            <div className="flex flex-col">
-              <div className="flex items-center gap-1.5">
-                <span className="font-bold tracking-tight text-white font-display text-lg sm:text-xl">
-                  Stellar<span className="text-accent-blue"> ASION</span>
-                </span>
-                <span className="hidden sm:inline-block text-[10px] font-mono uppercase tracking-widest text-accent-cyan bg-accent-cyan/10 px-1.5 py-0.5 rounded border border-accent-cyan/20">
-                  RESEARCH
-                </span>
-              </div>
-              <span className="text-[10px] sm:text-[11px] font-mono text-scientific-muted tracking-wider uppercase -mt-0.5">
-                Alignment & Inference Safety
-              </span>
-            </div>
+            <img
+              src={`${import.meta.env.BASE_URL}logo.png`}
+              alt="Stellar Alignment"
+              className="w-7 h-7 object-contain"
+            />
+            <span className="font-display font-semibold text-lg tracking-tight text-ink-primary">
+              Stellar Alignment
+            </span>
           </Link>
 
           {/* Desktop Navigation */}
-          <nav className="hidden lg:flex items-center gap-1 xl:gap-2">
+          <nav className="hidden md:flex items-center gap-7" aria-label="Primary">
             {siteConfig.navItems.map((item) => {
               const active = isActive(item.href);
               return (
                 <Link
                   key={item.href}
                   to={item.href}
-                  className={`relative px-3 py-1.5 text-sm font-medium transition-colors rounded-md ${active
-                    ? 'text-white font-semibold'
-                    : 'text-scientific-slate hover:text-white hover:bg-slate-800/40'
-                    }`}
+                  className={`text-sm transition-colors py-1 border-b-2 ${
+                    active
+                      ? 'text-ink-primary font-medium border-accent-blue'
+                      : 'text-ink-secondary hover:text-ink-primary border-transparent'
+                  }`}
                 >
                   {item.label}
-                  {active && (
-                    <span className="absolute bottom-0 left-2 right-2 h-0.5 bg-gradient-to-r from-accent-blue to-accent-cyan rounded-full shadow-[0_0_8px_#38bdf8]" />
-                  )}
                 </Link>
               );
             })}
           </nav>
 
-          {/* Right Header CTAs & External Links */}
-          <div className="hidden sm:flex items-center gap-3">
+          {/* Right External Links */}
+          <div className="hidden md:flex items-center gap-5 text-sm">
             <a
               href={siteConfig.githubUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="p-2 text-scientific-slate hover:text-white hover:bg-slate-800/50 rounded-lg transition-colors"
-              aria-label="GitHub Repository"
-              title="GitHub Repository"
+              className="text-ink-secondary hover:text-ink-primary transition-colors"
             >
-              <Github className="w-4 h-4" />
+              GitHub
             </a>
-
             <a
               href={siteConfig.huggingFaceUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="p-2 text-scientific-slate hover:text-white hover:bg-slate-800/50 rounded-lg transition-colors flex items-center gap-1.5 font-mono text-xs"
-              aria-label="Hugging Face Models"
-              title="Hugging Face Models"
+              className="text-ink-secondary hover:text-ink-primary transition-colors"
             >
-              <span className="text-base leading-none">🤗</span>
-              <span className="hidden xl:inline">HF</span>
+              Hugging Face
             </a>
-
-            <Link
-              to="/models"
-              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-semibold font-mono bg-accent-blue/10 text-accent-blue border border-accent-blue/30 hover:bg-accent-blue hover:text-background-deep transition-all duration-200"
-            >
-              <Sparkles className="w-3.5 h-3.5" />
-              <span>ARM Model</span>
-            </Link>
           </div>
 
           {/* Mobile Menu Button */}
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="lg:hidden p-2 rounded-lg text-scientific-slate hover:text-white hover:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-accent-blue"
-            aria-label="Toggle mobile menu"
+            className="md:hidden p-2 rounded-md text-ink-secondary hover:text-ink-primary hover:bg-background-deep focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-blue"
+            aria-label="Toggle navigation menu"
             aria-expanded={mobileMenuOpen}
           >
-            {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6 text-white" />}
+            {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
         </div>
       </div>
 
-      {/* Mobile Drawer Menu */}
+      {/* Mobile Drawer */}
       {mobileMenuOpen && (
-        <div className="lg:hidden fixed inset-x-0 top-[65px] bg-background-deep/98 backdrop-blur-xl border-b border-border shadow-2xl px-6 py-6 space-y-4 animate-in slide-in-from-top-2 duration-200">
-          <nav className="flex flex-col space-y-2">
+        <div className="md:hidden bg-background-surface border-b border-border px-5 py-5 space-y-4">
+          <nav className="flex flex-col space-y-1" aria-label="Mobile">
             {siteConfig.navItems.map((item) => {
               const active = isActive(item.href);
               return (
                 <Link
                   key={item.href}
                   to={item.href}
-                  className={`flex items-center justify-between px-4 py-2.5 rounded-lg text-base font-medium transition-colors ${active
-                    ? 'bg-accent-blue/15 text-accent-blue font-semibold border border-accent-blue/30'
-                    : 'text-scientific-slate hover:text-white hover:bg-slate-800/40'
-                    }`}
+                  className={`px-3 py-2 rounded-md text-sm transition-colors ${
+                    active
+                      ? 'bg-background-deep text-ink-primary font-medium'
+                      : 'text-ink-secondary hover:text-ink-primary hover:bg-background-deep/60'
+                  }`}
                 >
-                  <span>{item.label}</span>
-                  {active && <span className="w-1.5 h-1.5 rounded-full bg-accent-blue" />}
+                  {item.label}
                 </Link>
               );
             })}
           </nav>
 
-          <div className="pt-4 border-t border-border flex items-center justify-between text-xs font-mono text-scientific-slate">
+          <div className="pt-3 border-t border-border flex items-center gap-5 px-3 text-sm">
             <a
               href={siteConfig.githubUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-1.5 hover:text-white py-1"
+              className="text-ink-secondary hover:text-ink-primary"
             >
-              <Github className="w-4 h-4" />
-              <span>GitHub</span>
+              GitHub
             </a>
             <a
               href={siteConfig.huggingFaceUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-1.5 hover:text-white py-1"
+              className="text-ink-secondary hover:text-ink-primary"
             >
-              <span>🤗 Hugging Face</span>
-            </a>
-            <a
-              href={`mailto:${siteConfig.contactEmail}`}
-              className="text-accent-blue hover:underline py-1"
-            >
-              Contact Lab
+              Hugging Face
             </a>
           </div>
         </div>
@@ -183,4 +148,3 @@ export const Navbar: React.FC = () => {
     </header>
   );
 };
-

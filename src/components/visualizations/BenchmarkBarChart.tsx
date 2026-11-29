@@ -192,7 +192,7 @@ export const BenchmarkBarChart: React.FC = () => {
   const selectedSuite = benchmarkSuites.find((b) => b.id === selectedSuiteId) || benchmarkSuites[0];
 
   return (
-    <div className="bg-background-surface/90 border border-border rounded-2xl p-6 md:p-8 backdrop-blur-md shadow-2xl">
+    <div className="bg-background-surface/90 border border-border rounded-2xl p-6 md:p-8 backdrop-blur-md ">
       {/* Header */}
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-6 border-b border-border">
         <div>
@@ -204,7 +204,7 @@ export const BenchmarkBarChart: React.FC = () => {
               Stellar-Qwen3-8B-ARM • 4 Evaluated Suites
             </span>
           </div>
-          <h3 className="text-xl md:text-2xl font-bold text-white font-display">
+          <h3 className="text-xl md:text-2xl font-bold text-ink-primary font-display">
             Benchmark Performance & Baseline Context
           </h3>
         </div>
@@ -216,7 +216,7 @@ export const BenchmarkBarChart: React.FC = () => {
             className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg transition-colors ${
               activeTab === 'overview'
                 ? 'bg-accent-blue text-background-deep font-semibold shadow-sm'
-                : 'text-scientific-slate hover:text-white hover:bg-background-card'
+                : 'text-scientific-slate hover:text-ink-primary hover:bg-background-card'
             }`}
           >
             <BarChart3 className="w-3.5 h-3.5" />
@@ -227,7 +227,7 @@ export const BenchmarkBarChart: React.FC = () => {
             className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg transition-colors ${
               activeTab === 'submetrics'
                 ? 'bg-accent-blue text-background-deep font-semibold shadow-sm'
-                : 'text-scientific-slate hover:text-white hover:bg-background-card'
+                : 'text-scientific-slate hover:text-ink-primary hover:bg-background-card'
             }`}
           >
             <Layers className="w-3.5 h-3.5" />
@@ -238,7 +238,7 @@ export const BenchmarkBarChart: React.FC = () => {
             className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg transition-colors ${
               activeTab === 'baselines'
                 ? 'bg-accent-blue text-background-deep font-semibold shadow-sm'
-                : 'text-scientific-slate hover:text-white hover:bg-background-card'
+                : 'text-scientific-slate hover:text-ink-primary hover:bg-background-card'
             }`}
           >
             <TableIcon className="w-3.5 h-3.5" />
@@ -249,7 +249,7 @@ export const BenchmarkBarChart: React.FC = () => {
             className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg transition-colors ${
               activeTab === 'figures'
                 ? 'bg-accent-blue text-background-deep font-semibold shadow-sm'
-                : 'text-scientific-slate hover:text-white hover:bg-background-card'
+                : 'text-scientific-slate hover:text-ink-primary hover:bg-background-card'
             }`}
           >
             <ImageIcon className="w-3.5 h-3.5" />
@@ -273,7 +273,7 @@ export const BenchmarkBarChart: React.FC = () => {
               >
                 <div className="flex items-center justify-between gap-2 mb-2">
                   <div className="flex items-center gap-2">
-                    <span className="font-semibold text-white font-display text-base">
+                    <span className="font-semibold text-ink-primary font-display text-base">
                       {item.name}
                     </span>
                     <Badge variant={item.tagVariant} size="sm">
@@ -328,7 +328,7 @@ export const BenchmarkBarChart: React.FC = () => {
                 className={`px-3 py-1.5 rounded-lg text-xs font-mono transition-colors ${
                   selectedSuiteId === suite.id
                     ? 'bg-accent-blue/20 text-accent-cyan border border-accent-blue/40 font-semibold'
-                    : 'bg-background-deep text-scientific-slate border border-border hover:text-white'
+                    : 'bg-background-deep text-scientific-slate border border-border hover:text-ink-primary'
                 }`}
               >
                 {suite.shortName} ({suite.score.toFixed(2)}%)
@@ -340,7 +340,7 @@ export const BenchmarkBarChart: React.FC = () => {
           <div className="bg-background-deep/80 border border-border rounded-xl p-5 md:p-6">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4 pb-4 border-b border-border/60">
               <div>
-                <h4 className="text-lg font-bold text-white font-display flex items-center gap-2">
+                <h4 className="text-lg font-bold text-ink-primary font-display flex items-center gap-2">
                   <span>{selectedSuite.name} Sub-Category Breakdown</span>
                   <a
                     href={selectedSuite.datasetUrl}
@@ -382,7 +382,7 @@ export const BenchmarkBarChart: React.FC = () => {
               {selectedSuite.subMetrics.map((sub) => (
                 <div key={sub.name} className="bg-background-surface/70 p-3.5 rounded-xl border border-border/70">
                   <div className="flex items-center justify-between text-xs mb-1.5">
-                    <span className="font-semibold text-white font-display">{sub.name}</span>
+                    <span className="font-semibold text-ink-primary font-display">{sub.name}</span>
                     <span className="font-mono font-bold text-accent-cyan">{sub.score.toFixed(2)}%</span>
                   </div>
 
@@ -420,7 +420,7 @@ export const BenchmarkBarChart: React.FC = () => {
                 className={`px-3 py-1.5 rounded-lg text-xs font-mono transition-colors ${
                   selectedSuiteId === suite.id
                     ? 'bg-accent-blue/20 text-accent-cyan border border-accent-blue/40 font-semibold'
-                    : 'bg-background-deep text-scientific-slate border border-border hover:text-white'
+                    : 'bg-background-deep text-scientific-slate border border-border hover:text-ink-primary'
                 }`}
               >
                 {suite.shortName}
@@ -428,7 +428,7 @@ export const BenchmarkBarChart: React.FC = () => {
             ))}
           </div>
 
-          <div className="overflow-x-auto">
+          <div data-lenis-prevent className="overflow-x-auto">
             <table className="w-full text-left text-xs font-mono border-collapse">
               <thead>
                 <tr className="border-b border-border bg-background-deep/80 text-scientific-muted uppercase tracking-wider text-[11px]">
@@ -448,12 +448,12 @@ export const BenchmarkBarChart: React.FC = () => {
                         : 'hover:bg-background-deep/40'
                     }`}
                   >
-                    <td className="py-3 px-4 text-white flex items-center gap-1.5">
+                    <td className="py-3 px-4 text-ink-primary flex items-center gap-1.5">
                       {baseline.highlight && <CheckCircle2 className="w-3.5 h-3.5 text-accent-cyan flex-shrink-0" />}
                       <span>{baseline.model}</span>
                     </td>
                     <td className="py-3 px-4 text-scientific-slate">{baseline.type}</td>
-                    <td className={`py-3 px-4 text-right font-bold ${baseline.highlight ? 'text-accent-cyan' : 'text-white'}`}>
+                    <td className={`py-3 px-4 text-right font-bold ${baseline.highlight ? 'text-accent-cyan' : 'text-ink-primary'}`}>
                       {baseline.overall.toFixed(2)}%
                     </td>
                     <td className="py-3 px-4 text-scientific-muted text-[11px]">
@@ -485,7 +485,7 @@ export const BenchmarkBarChart: React.FC = () => {
                 className={`px-3 py-1.5 rounded-lg text-xs font-mono transition-colors ${
                   selectedSuiteId === suite.id
                     ? 'bg-accent-blue/20 text-accent-cyan border border-accent-blue/40 font-semibold'
-                    : 'bg-background-deep text-scientific-slate border border-border hover:text-white'
+                    : 'bg-background-deep text-scientific-slate border border-border hover:text-ink-primary'
                 }`}
               >
                 {suite.shortName}
@@ -494,7 +494,7 @@ export const BenchmarkBarChart: React.FC = () => {
           </div>
 
           <div className="bg-background-deep/90 border border-border rounded-xl p-4 md:p-6 text-center">
-            <h4 className="text-sm font-mono text-white mb-3 text-left">
+            <h4 className="text-sm font-mono text-ink-primary mb-3 text-left">
               Evaluation Figure: {selectedSuite.name} (Source: <code className="text-accent-cyan">{selectedSuite.notebookName}</code>)
             </h4>
             <div className="rounded-lg overflow-hidden border border-border bg-black/40 p-2 max-w-4xl mx-auto">

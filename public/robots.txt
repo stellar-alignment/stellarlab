@@ -1,5 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://pradeep-016.github.io/stellar-sar-lab/sitemap.xml
-
+Sitemap: https://stellar-alignment.github.io/sitemap.xml

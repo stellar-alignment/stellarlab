@@ -1,182 +1,142 @@
 import React from 'react';
 import { researchDirections } from '../data/research';
-import { Badge } from '../components/common/Badge';
 import { BestOfNSimulator } from '../components/visualizations/BestOfNSimulator';
-import {
-  ShieldCheck,
-  AlertTriangle,
-  Sliders,
-  GitFork,
-  Cpu,
-  Crosshair,
-  ArrowRight,
-  HelpCircle,
-  FileCheck,
-  Layers,
-} from 'lucide-react';
+import { ArrowRight, AlertTriangle } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
 export const Research: React.FC = () => {
-  const getIcon = (name: string) => {
-    switch (name) {
-      case 'ShieldCheck':
-        return <ShieldCheck className="w-6 h-6 text-accent-blue" />;
-      case 'AlertTriangle':
-        return <AlertTriangle className="w-6 h-6 text-amber-400" />;
-      case 'Sliders':
-        return <Sliders className="w-6 h-6 text-accent-cyan" />;
-      case 'GitFork':
-        return <GitFork className="w-6 h-6 text-accent-violet" />;
-      case 'Cpu':
-        return <Cpu className="w-6 h-6 text-sky-400" />;
-      case 'Crosshair':
-        return <Crosshair className="w-6 h-6 text-emerald-400" />;
-      default:
-        return <ShieldCheck className="w-6 h-6 text-accent-blue" />;
-    }
-  };
-
   return (
     <div className="pt-28 pb-20">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Header */}
-        <div className="max-w-3xl mb-16">
-          <Badge variant="blue" size="sm">
-            SCIENTIFIC PROGRAM
-          </Badge>
-          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white tracking-tight mt-3 mb-6 font-display">
-            Research Directions & Empirical Agendas
+      <div className="max-w-6xl mx-auto px-5 sm:px-8">
+        <div className="max-w-3xl mb-12">
+          <p className="text-xs font-mono text-ink-muted mb-2">Scientific program</p>
+          <h1 className="text-4xl sm:text-5xl font-semibold text-ink-primary font-display leading-tight mb-5">
+            Research directions and empirical agendas
           </h1>
-          <p className="text-lg text-scientific-slate leading-relaxed">
-            Stellar ASION investigates native alignment, curated data pipelines, inference-time verification, and the phase boundaries of optimization pressure.
+          <p className="text-base sm:text-lg text-ink-secondary leading-relaxed">
+            Stellar Alignment investigates native alignment, curated data pipelines, inference-time verification, and the phase boundaries of optimization pressure.
           </p>
         </div>
 
         {/* Quick Nav Anchors */}
-        <div className="flex flex-wrap gap-2 pb-12 mb-16 border-b border-border/70 text-xs font-mono">
-          <span className="text-scientific-muted self-center mr-2">Jump to:</span>
+        <div className="flex flex-wrap gap-2 pb-10 mb-14 border-b border-border text-xs">
+          <span className="text-ink-muted self-center mr-1">Jump to:</span>
           {researchDirections.map((dir) => (
             <a
               key={dir.id}
               href={`#${dir.slug}`}
-              className="px-3 py-1.5 rounded-lg bg-background-surface border border-border hover:border-accent-blue/50 text-scientific-slate hover:text-white transition-colors"
+              className="px-3 py-1.5 rounded-md bg-background-surface border border-border hover:border-border-strong text-ink-secondary hover:text-ink-primary transition-colors"
             >
               {dir.title}
             </a>
           ))}
         </div>
 
-        {/* DETAILED DIRECTIONS BREAKDOWN */}
-        <div className="space-y-24">
+        {/* Detailed Directions */}
+        <div className="space-y-16">
           {researchDirections.map((direction, index) => (
             <section
               key={direction.id}
               id={direction.slug}
-              className="scroll-mt-28 bg-background-surface/80 border border-border rounded-2xl p-6 sm:p-8 md:p-12 backdrop-blur-md relative overflow-hidden"
+              className="scroll-mt-24 bg-background-surface border border-border rounded-lg p-6 sm:p-8 md:p-10"
             >
-              {/* Top Accent Pill & Index */}
-              <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
-                <div className="flex items-center gap-3">
-                  <div className="p-3 rounded-xl bg-background-elevated border border-border">
-                    {getIcon(direction.iconName)}
-                  </div>
-                  <div>
-                    <span className="text-xs font-mono text-scientific-muted uppercase tracking-wider block">
-                      Program 0{index + 1}
-                    </span>
-                    <h2 className="text-2xl sm:text-3xl font-bold text-white font-display">
-                      {direction.title}
-                    </h2>
-                  </div>
+              <div className="flex flex-wrap items-center justify-between gap-4 mb-5">
+                <div>
+                  <span className="text-xs font-mono text-ink-muted block mb-1">
+                    Program 0{index + 1}
+                  </span>
+                  <h2 className="text-2xl sm:text-3xl font-semibold text-ink-primary font-display">
+                    {direction.title}
+                  </h2>
                 </div>
-
-                <Badge variant="slate" size="sm">
-                  Active Investigation
-                </Badge>
+                <span className="text-xs font-mono text-accent-teal bg-teal-500/15 border border-teal-500/30 px-2.5 py-0.5 rounded-md">
+                  Active investigation
+                </span>
               </div>
 
-              {/* Main Narrative */}
-              <div className="text-sm sm:text-base text-scientific-slate leading-relaxed mb-8 max-w-4xl">
+              <p className="text-sm sm:text-base text-ink-secondary leading-relaxed mb-8 max-w-3xl">
                 {direction.fullDescription}
-              </div>
+              </p>
 
-              {/* Critical Scientific Distinction Note if available */}
               {direction.distinctionNote && (
-                <div className="mb-8 p-4 rounded-xl bg-amber-500/10 border border-amber-500/30 text-xs sm:text-sm text-amber-200/90 leading-relaxed flex items-start gap-3">
-                  <AlertTriangle className="w-5 h-5 text-amber-400 flex-shrink-0 mt-0.5" />
+                <div className="mb-8 p-4 rounded-md bg-amber-500/15 border border-amber-500/30 text-xs sm:text-sm text-amber-200 leading-relaxed flex items-start gap-3">
+                  <AlertTriangle className="w-4 h-4 text-amber-400 flex-shrink-0 mt-0.5" />
                   <div>
-                    <strong className="text-amber-300 font-semibold block mb-0.5">
-                      Crucial Scientific Distinction:
+                    <strong className="font-semibold block mb-0.5">
+                      Scientific distinction
                     </strong>
                     {direction.distinctionNote}
                   </div>
                 </div>
               )}
 
-              {/* Two Column Breakdown: Themes & Core Questions */}
-              <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
-                {/* Key Research Themes */}
-                <div className="bg-background-card/80 p-6 rounded-xl border border-border">
-                  <h3 className="text-xs font-mono font-semibold uppercase tracking-wider text-accent-blue mb-4 flex items-center gap-2">
-                    <Layers className="w-4 h-4" />
-                    <span>Key Research Themes</span>
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+                <div className="bg-background p-5 rounded-md border border-border">
+                  <h3 className="text-xs font-semibold text-ink-primary mb-3">
+                    Key research themes
                   </h3>
-                  <ul className="space-y-2 text-xs sm:text-sm text-scientific-slate">
+                  <ul className="space-y-2 text-xs sm:text-sm text-ink-secondary">
                     {direction.keyThemes.map((theme, i) => (
-                      <li key={i} className="flex items-start gap-2.5">
-                        <span className="w-1.5 h-1.5 rounded-full bg-accent-blue flex-shrink-0 mt-2" />
+                      <li key={i} className="flex items-start gap-2">
+                        <span className="text-accent-blue mt-0.5">—</span>
                         <span>{theme}</span>
                       </li>
                     ))}
                   </ul>
                 </div>
 
-                {/* Core Research Questions */}
-                <div className="bg-background-card/80 p-6 rounded-xl border border-border">
-                  <h3 className="text-xs font-mono font-semibold uppercase tracking-wider text-accent-cyan mb-4 flex items-center gap-2">
-                    <HelpCircle className="w-4 h-4" />
-                    <span>Target Research Questions</span>
+                <div className="bg-background p-5 rounded-md border border-border">
+                  <h3 className="text-xs font-semibold text-ink-primary mb-3">
+                    Target research questions
                   </h3>
-                  <ul className="space-y-2.5 text-xs sm:text-sm text-scientific-slate">
+                  <ul className="space-y-2.5 text-xs sm:text-sm text-ink-secondary">
                     {direction.coreQuestions.map((q, i) => (
-                      <li key={i} className="flex items-start gap-2.5">
-                        <span className="w-1.5 h-1.5 rounded-full bg-accent-cyan flex-shrink-0 mt-2" />
-                        <span className="italic font-serif text-white/90">"{q}"</span>
+                      <li key={i} className="flex items-start gap-2">
+                        <span className="text-ink-muted mt-0.5">•</span>
+                        <span className="italic font-serif text-ink-primary">“{q}”</span>
                       </li>
                     ))}
                   </ul>
                 </div>
               </div>
 
-              {/* Methodologies */}
-              <div className="pt-6 border-t border-border/60">
-                <div className="text-xs font-mono text-scientific-muted uppercase tracking-wider mb-3">
-                  Empirical Methodologies & Protocols:
-                </div>
-                <div className="flex flex-wrap gap-2">
+              <div className="pt-5 border-t border-border">
+                <h3 className="text-xs font-semibold text-ink-primary mb-3">
+                  Empirical methodologies
+                </h3>
+                <ul className="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs text-ink-secondary">
                   {direction.methodologies.map((m, i) => (
-                    <span
-                      key={i}
-                      className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-background-deep border border-border text-xs text-scientific-slate font-mono"
-                    >
-                      <FileCheck className="w-3.5 h-3.5 text-emerald-400" />
-                      <span>{m}</span>
-                    </span>
+                    <li key={i} className="p-3 rounded-md bg-background border border-border">
+                      {m}
+                    </li>
                   ))}
-                </div>
+                </ul>
               </div>
-
-              {/* Contextual Interactive Graphic Embeds */}
-              {(direction.id === 'inference-scaling-dynamics' || direction.id === 'evaluator-reliability') && (
-                <div className="mt-10 pt-8 border-t border-border">
-                  <BestOfNSimulator />
-                </div>
-              )}
             </section>
           ))}
+        </div>
+
+        {/* Interactive Best-of-N Simulator */}
+        <div className="mt-20">
+          <BestOfNSimulator />
+        </div>
+
+        <div className="mt-14 pt-8 border-t border-border flex flex-wrap items-center justify-between gap-4">
+          <Link
+            to="/projects"
+            className="inline-flex items-center gap-1.5 text-sm font-medium text-accent-blue hover:text-accent-blue-hover"
+          >
+            <span>Founding project: Associative Reward Model (ARM)</span>
+            <ArrowRight className="w-4 h-4" />
+          </Link>
+          <Link
+            to="/publications"
+            className="text-sm font-medium text-ink-secondary hover:text-ink-primary"
+          >
+            Publications portfolio
+          </Link>
         </div>
       </div>
     </div>
   );
 };
-

@@ -19,13 +19,13 @@ export const updates: ResearchUpdate[] = [
     id: 'stellar-asion-establishment',
     date: '2026-03-01',
     category: 'Announcement',
-    title: 'Initiative Establishment: Stellar ASION',
+    title: 'Initiative Establishment: Stellar Alignment',
     summary:
-      'Stellar ASION establishes its independent research initiative investigating empirical AI safety, reward modeling, and evaluator reliability.',
+      'Stellar Alignment establishes its independent research initiative investigating empirical AI safety, reward modeling, and evaluator reliability.',
     content:
-      'Stellar ASION is established to investigate the reliability of learned objectives and evaluators used to guide increasingly capable AI systems. Operating as an independent empirical initiative, the research focuses on empirical rigor, open-source models, and transparent evaluation protocols.',
+      'Stellar Alignment is established to investigate the reliability of learned objectives and evaluators used to guide increasingly capable AI systems. Operating as an independent empirical initiative, the research focuses on empirical rigor, open-source models, and transparent evaluation protocols.',
     links: [
-      { label: 'About Stellar ASION', url: '/about' },
+      { label: 'About Stellar Alignment', url: '/about' },
       { label: 'Explore Research Agenda', url: '/research' },
     ],
   },

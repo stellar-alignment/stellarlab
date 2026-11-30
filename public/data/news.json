@@ -372,6 +372,18 @@
     "relatedIssueId": "reward-hacking-gaming"
   },
   {
+    "id": "press-ab6fb2db2b",
+    "date": "2026-09-09",
+    "title": "An alignment assessment of recent cybersecurity incidents - Anthropic",
+    "summary": "An alignment assessment of recent cybersecurity incidents Anthropic",
+    "category": "Policy & Governance",
+    "severity": "Informational",
+    "sourceName": "Anthropic",
+    "sourceUrl": "https://news.google.com/rss/articles/CBMihgFBVV95cUxQOFZuQXh2LWp1d0NoNDQ2cHdrTktoZ0dIdDUyeEVrSGVyWDBzT3dsV3lhelR6RXhtYy03MTNSYVlya2hSZm1MMHVkZVFMeEt4RDFJM0Z2TW9SRlFDYTM5eGhxU2YzTWNJOU8yWWktWjU5Y0FUeDdLV0lfdnJ2SW9uZE0zOFFXZw?oc=5",
+    "sourceTier": "Technical Press",
+    "relatedIssueId": "governance-eval-standards"
+  },
+  {
     "id": "stellar-aias-2026-acceptance",
     "date": "2026-03-15",
     "title": "Evaluator Reliability Under Test-Time Scaling accepted at AIAS 2026",

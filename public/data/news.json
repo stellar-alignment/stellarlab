@@ -12,6 +12,150 @@
     "relatedIssueId": "governance-eval-standards"
   },
   {
+    "id": "arxiv-7af13c71ec",
+    "date": "2026-11-27",
+    "title": "Explanation-Guided Distillation for Human-Aligned LLM-Judges",
+    "summary": "Large language models (LLMs) are increasingly used as automated evaluators designed to emulate human judgment, yet reliably matching human ratings remains a challenge. Prompted LLM judges often lack task-specific supervision, while specialized reward models ar…",
+    "category": "Reward Hacking & Gaming",
+    "severity": "Medium",
+    "sourceName": "arXiv",
+    "sourceUrl": "https://arxiv.org/abs/2611.37828v1",
+    "sourceTier": "Primary Paper",
+    "relatedIssueId": "reward-hacking-gaming"
+  },
+  {
+    "id": "arxiv-49e94c07db",
+    "date": "2026-11-27",
+    "title": "What Truly Grounds a Concept? Evidence-Aligned Concept Bottleneck Model",
+    "summary": "Concept Bottleneck Models (CBMs) route classifications through human-readable concepts, enabling inspection of classifier decisions. Yet correct concept predictions can rely on co-occurring parts or context rather than the intended visual evidence. We introduc…",
+    "category": "Policy & Governance",
+    "severity": "Informational",
+    "sourceName": "arXiv",
+    "sourceUrl": "https://arxiv.org/abs/2611.37635v1",
+    "sourceTier": "Primary Paper",
+    "relatedIssueId": "governance-eval-standards"
+  },
+  {
+    "id": "arxiv-721d7eed39",
+    "date": "2026-11-27",
+    "title": "Platonic Representations under Lossy Observations: Reliability-Corrected Estimation of Cross-Modal Alignment",
+    "summary": "Claims that models trained on different modalities converge to similar representations are usually tested by measuring the alignment between an image and a single caption of it. A single caption, however, conveys only part of a scene, and different captions of…",
+    "category": "Policy & Governance",
+    "severity": "Informational",
+    "sourceName": "arXiv",
+    "sourceUrl": "https://arxiv.org/abs/2611.37526v1",
+    "sourceTier": "Primary Paper",
+    "relatedIssueId": "governance-eval-standards"
+  },
+  {
+    "id": "arxiv-cbb3095b43",
+    "date": "2026-11-27",
+    "title": "SILICA: Certified Counterfactual Evaluation of Identifiability in Unseen-Language Induction",
+    "summary": "Knowing an answer is not the same as knowing that the evidence determines it: several unseen lexicons or grammars can fit every clue in a prompt yet disagree on a query. We introduce SILICA, a shortcut-audited benchmark of certified identifiability. Every reco…",
+    "category": "Evaluation & Benchmarks",
+    "severity": "Informational",
+    "sourceName": "arXiv",
+    "sourceUrl": "https://arxiv.org/abs/2611.37377v1",
+    "sourceTier": "Primary Paper",
+    "relatedIssueId": "evaluator-drift-scaling"
+  },
+  {
+    "id": "arxiv-1521259155",
+    "date": "2026-11-27",
+    "title": "Disentangling and Mitigating Biases in LLM-as-a-Judge Evaluation of Summaries",
+    "summary": "Large language models (LLMs) increasingly both generate and evaluate summaries, but fair comparison is difficult because judge bias can dominate genuine quality differences. We summarize 200 recent Guardian Science articles with four open-weight LLMs and compa…",
+    "category": "Policy & Governance",
+    "severity": "Informational",
+    "sourceName": "arXiv",
+    "sourceUrl": "https://arxiv.org/abs/2611.37292v1",
+    "sourceTier": "Primary Paper",
+    "relatedIssueId": "governance-eval-standards"
+  },
+  {
+    "id": "arxiv-2caa746ab5",
+    "date": "2026-11-27",
+    "title": "When Do Language Models Cross the Line? A Criminological Framework and Cross-Risk Evaluation of Out-of-Bounds Behavior",
+    "summary": "Loss of control in language models first becomes observable as out-of-bounds behavior, when a model's own actions fall outside the zone its designer or deployer authorizes. Under which conditions does a model cross this line? We organize evaluation conditions …",
+    "category": "Policy & Governance",
+    "severity": "Informational",
+    "sourceName": "arXiv",
+    "sourceUrl": "https://arxiv.org/abs/2611.37288v1",
+    "sourceTier": "Primary Paper",
+    "relatedIssueId": "governance-eval-standards"
+  },
+  {
+    "id": "arxiv-40317d2f3d",
+    "date": "2026-11-27",
+    "title": "CAD-from-Code: A Programmatic Data Engine for CAD Synthesis and Deterministic Evaluation",
+    "summary": "High-quality data for 3D computer-aided design (CAD) are difficult to scale because geometry, engineering drawings, annotations, and assembly semantics are often created separately. We introduce CAD-from-Code, a programmatic data engine that compiles shared ex…",
+    "category": "Agentic Misbehavior",
+    "severity": "Medium",
+    "sourceName": "arXiv",
+    "sourceUrl": "https://arxiv.org/abs/2611.37262v1",
+    "sourceTier": "Primary Paper",
+    "relatedIssueId": "agentic-tool-misbehavior"
+  },
+  {
+    "id": "arxiv-b6f71b0810",
+    "date": "2026-11-27",
+    "title": "Proactive Monitoring and Mitigation of Reward Hacking in Recursively Improving AI via Representational Effective Theory",
+    "summary": "Future AI systems capable of recursive self-improvement could develop undesirable behaviors that were absent at deployment. In this paper, we use Representational Effective Theory (RET), a recently developed interpretability framework that can learn low-dimens…",
+    "category": "Reward Hacking & Gaming",
+    "severity": "Medium",
+    "sourceName": "arXiv",
+    "sourceUrl": "https://arxiv.org/abs/2611.37159v1",
+    "sourceTier": "Primary Paper",
+    "relatedIssueId": "reward-hacking-gaming"
+  },
+  {
+    "id": "arxiv-17522c0c87",
+    "date": "2026-11-27",
+    "title": "Anytime-Valid Model Evaluation with Selective Queries: Top-K Identification and Target Qualification",
+    "summary": "Many model evaluations only need to identify the Top-$K$ models or decide whether a target model belongs to that set, rather than recover a complete ranking. Running every model on every test question is costly. We introduce PACE, a sequential evaluation frame…",
+    "category": "Evaluation & Benchmarks",
+    "severity": "Informational",
+    "sourceName": "arXiv",
+    "sourceUrl": "https://arxiv.org/abs/2611.37108v1",
+    "sourceTier": "Primary Paper",
+    "relatedIssueId": "evaluator-drift-scaling"
+  },
+  {
+    "id": "arxiv-7575378aa1",
+    "date": "2026-11-27",
+    "title": "DefenseComposer: Knowledge-Guided Defense Stacking Against Indirect Prompt Injection",
+    "summary": "Production large language model (LLM) agent systems increasingly combine multiple defenses to mitigate indirect prompt injection (IPI). These defenses may inspect untrusted text, restrict tool use, or sanitize tool outputs. However, existing defenses are predo…",
+    "category": "Jailbreak & Injection",
+    "severity": "High",
+    "sourceName": "arXiv",
+    "sourceUrl": "https://arxiv.org/abs/2611.37071v1",
+    "sourceTier": "Primary Paper",
+    "relatedIssueId": "jailbreak-prompt-injection"
+  },
+  {
+    "id": "arxiv-06cbf74631",
+    "date": "2026-11-27",
+    "title": "FANE: Function-Aligned Neural Engine for Rule-Consistent Video Game Simulation",
+    "summary": "Current video generation models can produce high-quality, game-style videos from text prompts. Game world models build on this by injecting action control into video backbones, turning generative models into interactive game simulators. While such works move t…",
+    "category": "Agentic Misbehavior",
+    "severity": "Medium",
+    "sourceName": "arXiv",
+    "sourceUrl": "https://arxiv.org/abs/2611.37049v1",
+    "sourceTier": "Primary Paper",
+    "relatedIssueId": "agentic-tool-misbehavior"
+  },
+  {
+    "id": "arxiv-e6d78c877c",
+    "date": "2026-11-27",
+    "title": "Paper2Skill: Compiling Jailbreak Research into Reusable and Evidence-Grounded Evaluation Skills",
+    "summary": "We introduce Paper2Skill, a framework for converting jailbreak research into reusable evaluation Skills through evidence-grounded compilation. Integrating published methods into automated evaluation requires substantial manual effort to recover attack mechanis…",
+    "category": "Jailbreak & Injection",
+    "severity": "High",
+    "sourceName": "arXiv",
+    "sourceUrl": "https://arxiv.org/abs/2611.36904v1",
+    "sourceTier": "Primary Paper",
+    "relatedIssueId": "jailbreak-prompt-injection"
+  },
+  {
     "id": "arxiv-ab328cdaa5",
     "date": "2026-11-25",
     "title": "Attack Policy Selection can Mislead Monitor Evaluators",
@@ -216,6 +360,18 @@
     "relatedIssueId": "agentic-tool-misbehavior"
   },
   {
+    "id": "press-d6cecee14f",
+    "date": "2026-11-13",
+    "title": "Building strong safety evaluations - Anthropic",
+    "summary": "Building strong safety evaluations Anthropic",
+    "category": "Policy & Governance",
+    "severity": "Informational",
+    "sourceName": "Anthropic",
+    "sourceUrl": "https://news.google.com/rss/articles/CBMieEFVX3lxTE5WQ1RoMWFsN1VyVjdlam5YZkZ4M1I1SUNjeWExWm1OcHR5MlRpRmtwU2NIT0dSQUhXSjlfb2hrZGhHYlVRUjUtUzBtRzRZUUZhcE9PNERJekdzNW1PUWhOd0s5MjBRXzVFdnFWZlJ5c0VSak5RZ3lUaA?oc=5",
+    "sourceTier": "Technical Press",
+    "relatedIssueId": "governance-eval-standards"
+  },
+  {
     "id": "af-3e8c41bccb",
     "date": "2026-11-12",
     "title": "Looping a transformer increases no-CoT capabilities more than general capabilities",
@@ -408,6 +564,18 @@
     "sourceTier": "Lab / Institute Disclosure",
     "relatedIssueId": "reward-hacking-gaming",
     "isResearchNote": true
+  },
+  {
+    "id": "press-01c2a97189",
+    "date": "2025-06-05",
+    "title": "Recent Frontier Models Are Reward Hacking - METR",
+    "summary": "Recent Frontier Models Are Reward Hacking METR",
+    "category": "Reward Hacking & Gaming",
+    "severity": "Medium",
+    "sourceName": "METR",
+    "sourceUrl": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE1PMEVTbW82VkN5U0g1eXZ4ejI4akE3QUo2OUJlSUdjNUV5eTM0bWYya0djOUZsVkcxNXNnekhhcUVWeE1mQzVkamVTVjYzVFJNMnBpb3I0eTVoanRndEVYOEtFU1VCUQ?oc=5",
+    "sourceTier": "Technical Press",
+    "relatedIssueId": "reward-hacking-gaming"
   },
   {
     "id": "press-90ea04d577",

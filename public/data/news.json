@@ -1,5 +1,89 @@
 [
   {
+    "id": "arxiv-505fdaff62",
+    "date": "2026-12-02",
+    "title": "AeroPartBench: Error Dilution and Cancellation in the Evaluation of Neural Aerodynamics",
+    "summary": "Neural aerodynamic predictors are ranked by whole-surface error. Surface averaging gives small components little weight (error dilution), and force integration cancels opposing local errors (error cancellation). A low global error can therefore conceal poor lo…",
+    "category": "Policy & Governance",
+    "severity": "Informational",
+    "sourceName": "arXiv",
+    "sourceUrl": "https://arxiv.org/abs/2612.04313v1",
+    "sourceTier": "Primary Paper",
+    "relatedIssueId": "governance-eval-standards"
+  },
+  {
+    "id": "arxiv-ab096361bf",
+    "date": "2026-12-02",
+    "title": "Fantastic ML Discoveries and Where to Find Them: Expert-Verified Evaluation of Agents at the Frontier of ML Research",
+    "summary": "Large language models (LLMs) now make superhuman progress in fields with reliable verification, like mathematics and theoretical computer science. In empirical machine learning (ML), LLMs have not yet made such a breakthrough, because the field lacks trustwort…",
+    "category": "Reward Hacking & Gaming",
+    "severity": "Medium",
+    "sourceName": "arXiv",
+    "sourceUrl": "https://arxiv.org/abs/2612.03329v1",
+    "sourceTier": "Primary Paper",
+    "relatedIssueId": "reward-hacking-gaming"
+  },
+  {
+    "id": "arxiv-1b7547a855",
+    "date": "2026-12-02",
+    "title": "LLM Report Pseudo-Labeling for Multi-Label Knee MRI Classification: Shared Errors, Bounded Student Gains, and Evaluation Pitfalls",
+    "summary": "Free-text radiology reports offer cheap supervision for imaging models, and LLMs make extraction easy to scale. We retrospectively audit whether stronger or more elaborate report labelers improve image models in the RSNA 2026 Knee Abnormality Detection challen…",
+    "category": "Agentic Misbehavior",
+    "severity": "Medium",
+    "sourceName": "arXiv",
+    "sourceUrl": "https://arxiv.org/abs/2612.03312v1",
+    "sourceTier": "Primary Paper",
+    "relatedIssueId": "agentic-tool-misbehavior"
+  },
+  {
+    "id": "arxiv-78f6fe18b4",
+    "date": "2026-12-02",
+    "title": "Merging RLVR-Trained Experts via Policy-Shift-Guided Spectral Alignment",
+    "summary": "We propose Policy-Shift-Guided Spectral Alignment (PSA), a novel model-merging framework for experts independently post-trained using reinforcement learning with verifiable rewards (RLVR). It consolidates these experts into a single model without joint retrain…",
+    "category": "Evaluation & Benchmarks",
+    "severity": "Informational",
+    "sourceName": "arXiv",
+    "sourceUrl": "https://arxiv.org/abs/2612.03299v1",
+    "sourceTier": "Primary Paper",
+    "relatedIssueId": "evaluator-drift-scaling"
+  },
+  {
+    "id": "arxiv-e7799d3d57",
+    "date": "2026-12-01",
+    "title": "Coh-Metrix for German: Development, Validation, and Cross-Linguistic Evaluation of a Multilevel Text Analysis Resource",
+    "summary": "Computational text analysis requires linguistic measurement instruments whose validity, interpretability, and cross-linguistic comparability can be systematically assessed. Coh-Metrix provides a theoretically grounded set of indices spanning multiple levels of…",
+    "category": "Evaluation & Benchmarks",
+    "severity": "Informational",
+    "sourceName": "arXiv",
+    "sourceUrl": "https://arxiv.org/abs/2612.02824v1",
+    "sourceTier": "Primary Paper",
+    "relatedIssueId": "evaluator-drift-scaling"
+  },
+  {
+    "id": "arxiv-299706133d",
+    "date": "2026-12-01",
+    "title": "EvalOpt: Evolving Evaluators for Open-Ended Tasks with Human Feedback",
+    "summary": "Evaluating open-ended outputs requires task-dependent judgments across multiple aspects of quality that must be balanced in context. Existing proxy metrics and model-based evaluators do not consistently align with human preferences. Although humans can often i…",
+    "category": "Evaluation & Benchmarks",
+    "severity": "Informational",
+    "sourceName": "arXiv",
+    "sourceUrl": "https://arxiv.org/abs/2612.02431v1",
+    "sourceTier": "Primary Paper",
+    "relatedIssueId": "evaluator-drift-scaling"
+  },
+  {
+    "id": "arxiv-cc5fe77dfa",
+    "date": "2026-12-01",
+    "title": "Explainable Modeling of Picture Description Behavior with Vision-Language Alignment for Alzheimer's Detection",
+    "summary": "Alzheimer's disease (AD) is a growing global health burden, yet established diagnostic pathways, which combine cognitive testing, neuroimaging, and fluid biomarkers, remain invasive, costly, or of limited accessibility. Picture description speech offers a low-…",
+    "category": "Policy & Governance",
+    "severity": "Informational",
+    "sourceName": "arXiv",
+    "sourceUrl": "https://arxiv.org/abs/2612.02381v1",
+    "sourceTier": "Primary Paper",
+    "relatedIssueId": "governance-eval-standards"
+  },
+  {
     "id": "af-bd99a4d021",
     "date": "2026-11-27",
     "title": "I don’t expect superposition in transformer MLP neurons",
@@ -624,5 +708,17 @@
     "sourceUrl": "https://arxiv.org/abs/2403.13787",
     "sourceTier": "Primary Paper",
     "relatedIssueId": "reward-hacking-gaming"
+  },
+  {
+    "id": "press-71a1f3ab01",
+    "date": "2023-03-08",
+    "title": "Core views on AI safety When, why, what, and how - Anthropic",
+    "summary": "Core views on AI safety When, why, what, and how Anthropic",
+    "category": "Policy & Governance",
+    "severity": "Informational",
+    "sourceName": "Anthropic",
+    "sourceUrl": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE9RSXEwQkhIekYzdnV4a3lqTW1TdEpMeTFNWDZmc0dzcGp6SjRicnJXZFFxSjNuT3VaSjB1Y2dWcXhHdnNncUNCdmhVck1iVUVYVF96dGpzWUN0dVVaLUlTTmdMWXI?oc=5",
+    "sourceTier": "Technical Press",
+    "relatedIssueId": "governance-eval-standards"
   }
 ]

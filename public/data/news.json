@@ -1,5 +1,17 @@
 [
   {
+    "id": "af-578277b2d3",
+    "date": "2026-12-04",
+    "title": "My AGI safety research: 2026 review, ’27 plans",
+    "summary": "Previous: 2025 , 2024 , 2022 “Our greatest fear should not be of failure, but of succeeding at something that doesn't really matter.” – attributed to DL Moody JASON: “We can get mythical animals? Maybe I’ll get a [robustly positive AI x-ris…",
+    "category": "Reward Hacking & Gaming",
+    "severity": "Medium",
+    "sourceName": "Alignment Forum",
+    "sourceUrl": "https://www.alignmentforum.org/posts/HSHzrZgTK7DC3YHeG/my-agi-safety-research-2026-review-27-plans",
+    "sourceTier": "Forum & Community",
+    "relatedIssueId": "reward-hacking-gaming"
+  },
+  {
     "id": "arxiv-360a34154f",
     "date": "2026-12-03",
     "title": "SuGA: Surgical Gradient Alignment for Multi-Task Robot Learning",
